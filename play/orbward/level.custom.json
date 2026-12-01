@@ -1,0 +1,667 @@
+{
+  "format": "ascent-level",
+  "version": 1,
+  "name": "Temple Ascent",
+  "wall": 6.1,
+  "physics": {
+    "gravity": 16,
+    "speed": 20,
+    "radius": 0.41,
+    "restitution": 0.82,
+    "azimuth": 0
+  },
+  "scene": {
+    "groundFraction": 0.94,
+    "frescoOpacity": 0.25
+  },
+  "finishId": "wood-44",
+  "blocks": [
+    {
+      "id": "wood-0",
+      "material": "wood",
+      "x": 3.1,
+      "y": 4.2,
+      "width": 3.84,
+      "height": 0.5
+    },
+    {
+      "id": "wood-1",
+      "material": "wood",
+      "x": -2.82,
+      "y": 11.95,
+      "width": 3.46,
+      "height": 1
+    },
+    {
+      "id": "wood-2",
+      "material": "wood",
+      "x": 1.77,
+      "y": 17,
+      "width": 5.28,
+      "height": 0.5
+    },
+    {
+      "id": "wood-3",
+      "material": "wood",
+      "x": -3.7,
+      "y": 23.8,
+      "width": 2.4,
+      "height": 2
+    },
+    {
+      "id": "wood-4",
+      "material": "wood",
+      "x": 1.34,
+      "y": 30.96,
+      "width": 5.61,
+      "height": 0.75
+    },
+    {
+      "id": "wood-5",
+      "material": "wood",
+      "x": -2.84,
+      "y": 37.87,
+      "width": 3.29,
+      "height": 1.25
+    },
+    {
+      "id": "wood-6",
+      "material": "wood",
+      "x": 0.01,
+      "y": 45.13,
+      "width": 2.91,
+      "height": 0.5
+    },
+    {
+      "id": "wood-7",
+      "material": "wood",
+      "x": -1.71,
+      "y": 52.38,
+      "width": 3.38,
+      "height": 0.75
+    },
+    {
+      "id": "wood-8",
+      "material": "wood",
+      "x": 3.44,
+      "y": 58.82,
+      "width": 1.99,
+      "height": 0.98
+    },
+    {
+      "id": "wood-9",
+      "material": "wood",
+      "x": -2.62,
+      "y": 65.32,
+      "width": 2.92,
+      "height": 0.75
+    },
+    {
+      "id": "wood-10",
+      "material": "wood",
+      "x": 2.55,
+      "y": 71.61,
+      "width": 4.9,
+      "height": 0.5
+    },
+    {
+      "id": "wood-11",
+      "material": "wood",
+      "x": -3.71,
+      "y": 78.1,
+      "width": 2.38,
+      "height": 1
+    },
+    {
+      "id": "wood-12",
+      "material": "wood",
+      "x": 3.3,
+      "y": 85.16,
+      "width": 2.54,
+      "height": 1.25
+    },
+    {
+      "id": "wood-13",
+      "material": "wood",
+      "x": -0.32,
+      "y": 91.73,
+      "width": 3.64,
+      "height": 0.75
+    },
+    {
+      "id": "wood-14",
+      "material": "wood",
+      "x": 3.82,
+      "y": 98.43,
+      "width": 2,
+      "height": 0.75
+    },
+    {
+      "id": "wood-15",
+      "material": "wood",
+      "x": -3.35,
+      "y": 104.91,
+      "width": 3.81,
+      "height": 1
+    },
+    {
+      "id": "wood-16",
+      "material": "wood",
+      "x": 0.86,
+      "y": 111.21,
+      "width": 2.18,
+      "height": 1.09
+    },
+    {
+      "id": "wood-17",
+      "material": "wood",
+      "x": -3.95,
+      "y": 118.39,
+      "width": 2.33,
+      "height": 0.75
+    },
+    {
+      "id": "wood-18",
+      "material": "wood",
+      "x": 1.9,
+      "y": 125.61,
+      "width": 4.24,
+      "height": 0.75
+    },
+    {
+      "id": "wood-19",
+      "material": "wood",
+      "x": -2.66,
+      "y": 132.8,
+      "width": 4.36,
+      "height": 0.5
+    },
+    {
+      "id": "wood-20",
+      "material": "wood",
+      "x": -3.71,
+      "y": 140.17,
+      "width": 1.9,
+      "height": 0.98
+    },
+    {
+      "id": "wood-21",
+      "material": "wood",
+      "x": -1.61,
+      "y": 146.94,
+      "width": 2.22,
+      "height": 0.44
+    },
+    {
+      "id": "wood-22",
+      "material": "wood",
+      "x": 2.39,
+      "y": 154.08,
+      "width": 3.4,
+      "height": 1
+    },
+    {
+      "id": "wood-23",
+      "material": "wood",
+      "x": -3.07,
+      "y": 159.86,
+      "width": 3.18,
+      "height": 1
+    },
+    {
+      "id": "wood-24",
+      "material": "wood",
+      "x": 1.26,
+      "y": 165.87,
+      "width": 5.48,
+      "height": 0.75
+    },
+    {
+      "id": "wood-25",
+      "material": "wood",
+      "x": -2.99,
+      "y": 172.09,
+      "width": 4.02,
+      "height": 0.5
+    },
+    {
+      "id": "wood-26",
+      "material": "wood",
+      "x": 1.91,
+      "y": 178.73,
+      "width": 3.97,
+      "height": 0.5
+    },
+    {
+      "id": "wood-27",
+      "material": "wood",
+      "x": -3.09,
+      "y": 185.8,
+      "width": 3.07,
+      "height": 1.25
+    },
+    {
+      "id": "wood-28",
+      "material": "wood",
+      "x": 3.25,
+      "y": 193,
+      "width": 3.71,
+      "height": 0.75,
+      "motion": {
+        "enabled": true,
+        "toX": -3.25,
+        "toY": 193,
+        "period": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "wood-29",
+      "material": "wood",
+      "x": -1.8,
+      "y": 199.95,
+      "width": 2.53,
+      "height": 0.5
+    },
+    {
+      "id": "wood-30",
+      "material": "wood",
+      "x": 2.76,
+      "y": 207.1,
+      "width": 2.23,
+      "height": 2
+    },
+    {
+      "id": "wood-31",
+      "material": "wood",
+      "x": -2.5,
+      "y": 214,
+      "width": 4.64,
+      "height": 0.75,
+      "motion": {
+        "enabled": true,
+        "toX": -2.5,
+        "toY": 209.5,
+        "period": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "wood-32",
+      "material": "wood",
+      "x": 3.67,
+      "y": 220.68,
+      "width": 2.62,
+      "height": 1
+    },
+    {
+      "id": "wood-33",
+      "material": "wood",
+      "x": 2.75,
+      "y": 227.75,
+      "width": 3.68,
+      "height": 1,
+      "motion": {
+        "enabled": true,
+        "toX": -2.25,
+        "toY": 227.75,
+        "period": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "wood-34",
+      "material": "wood",
+      "x": 2.3,
+      "y": 234.66,
+      "width": 1.91,
+      "height": 0.6
+    },
+    {
+      "id": "wood-35",
+      "material": "wood",
+      "x": -3.01,
+      "y": 241.2,
+      "width": 4.09,
+      "height": 0.5
+    },
+    {
+      "id": "wood-36",
+      "material": "wood",
+      "x": 2.25,
+      "y": 251.25,
+      "width": 4.21,
+      "height": 0.75,
+      "motion": {
+        "enabled": true,
+        "toX": 2.25,
+        "toY": 246.5,
+        "period": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "wood-37",
+      "material": "wood",
+      "x": -2.69,
+      "y": 255.17,
+      "width": 2.63,
+      "height": 1
+    },
+    {
+      "id": "wood-38",
+      "material": "wood",
+      "x": 2.46,
+      "y": 257.92,
+      "width": 2.83,
+      "height": 0.5,
+      "motion": {
+        "enabled": true,
+        "toX": 2.5,
+        "toY": 266,
+        "period": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "wood-39",
+      "material": "wood",
+      "x": -0.71,
+      "y": 269.37,
+      "width": 2.96,
+      "height": 1.25
+    },
+    {
+      "id": "wood-40",
+      "material": "wood",
+      "x": 3.79,
+      "y": 276.11,
+      "width": 2.15,
+      "height": 1.03
+    },
+    {
+      "id": "wood-41",
+      "material": "wood",
+      "x": -3.23,
+      "y": 283.3,
+      "width": 2.13,
+      "height": 0.32,
+      "motion": {
+        "enabled": true,
+        "toX": 3.5,
+        "toY": 283.25,
+        "period": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "wood-42",
+      "material": "wood",
+      "x": 0.5,
+      "y": 288,
+      "width": 2.93,
+      "height": 1,
+      "motion": {
+        "enabled": true,
+        "toX": 0.5,
+        "toY": 295,
+        "period": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "wood-43",
+      "material": "wood",
+      "x": -3.5,
+      "y": 295,
+      "width": 1.9,
+      "height": 0.65,
+      "motion": {
+        "enabled": true,
+        "toX": -3.5,
+        "toY": 290,
+        "period": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "wood-44",
+      "material": "wood",
+      "x": -0.15,
+      "y": 300,
+      "width": 2.6,
+      "height": 0.85
+    },
+    {
+      "id": "marble-0",
+      "material": "marble",
+      "x": -0.82,
+      "y": 29.49,
+      "width": 0.42,
+      "height": 2.25,
+      "motion": {
+        "enabled": true,
+        "toX": -0.75,
+        "toY": 22.5,
+        "period": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "marble-1",
+      "material": "marble",
+      "x": -0.06,
+      "y": 55.92,
+      "width": 1.39,
+      "height": 0.52,
+      "motion": {
+        "enabled": true,
+        "toX": 2.44,
+        "toY": 55.92,
+        "period": 5.01,
+        "phase": 6.565995322414751
+      }
+    },
+    {
+      "id": "marble-2",
+      "material": "marble",
+      "x": -4.75,
+      "y": 82,
+      "width": 0.42,
+      "height": 2.11,
+      "motion": {
+        "enabled": true,
+        "toX": 4.75,
+        "toY": 82,
+        "period": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "marble-3",
+      "material": "marble",
+      "x": -1.92,
+      "y": 108.38,
+      "width": 1.91,
+      "height": 0.5
+    },
+    {
+      "id": "marble-4",
+      "material": "marble",
+      "x": -1.4700000000000002,
+      "y": 136.72,
+      "width": 1.12,
+      "height": 0.48,
+      "motion": {
+        "enabled": true,
+        "toX": 1.25,
+        "toY": 136.72,
+        "period": 4.91,
+        "phase": 7.05405924684196
+      }
+    },
+    {
+      "id": "marble-5",
+      "material": "marble",
+      "x": 2.91,
+      "y": 161.8,
+      "width": 2,
+      "height": 0.75
+    },
+    {
+      "id": "marble-6",
+      "material": "marble",
+      "x": 0.5,
+      "y": 189.81,
+      "width": 0.61,
+      "height": 3
+    },
+    {
+      "id": "marble-7",
+      "material": "marble",
+      "x": -0.6499999999999999,
+      "y": 217.65,
+      "width": 1.38,
+      "height": 0.29,
+      "motion": {
+        "enabled": true,
+        "toX": 2.25,
+        "toY": 217.65,
+        "period": 4.51,
+        "phase": 1.6904876027026818
+      }
+    },
+    {
+      "id": "marble-8",
+      "material": "marble",
+      "x": -2.28,
+      "y": 245.23,
+      "width": 0.42,
+      "height": 1.88
+    },
+    {
+      "id": "marble-9",
+      "material": "marble",
+      "x": 1.96,
+      "y": 273.08,
+      "width": 1.07,
+      "height": 0.46
+    },
+    {
+      "id": "block-7dd10510-62a9-4669-8601-115c79cd2ffb",
+      "material": "marble",
+      "x": 2.75,
+      "y": 19.98,
+      "width": 4.36,
+      "height": 0.5,
+      "motion": {
+        "enabled": true,
+        "toX": -2.75,
+        "toY": 20,
+        "period": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "block-2dd2786f-3a49-46a8-aa85-f260815fa977",
+      "material": "marble",
+      "x": 0.25,
+      "y": 101.79,
+      "width": 1.4,
+      "height": 0.5
+    },
+    {
+      "id": "block-c3f3decb-22ce-451a-8989-bfd1de603da0",
+      "material": "marble",
+      "x": 3.5,
+      "y": 121.88,
+      "width": 0.89,
+      "height": 3.75
+    },
+    {
+      "id": "block-0a5fdb18-c6fe-4ad0-a5d3-4e1912693ca2",
+      "material": "wood",
+      "x": 1.5,
+      "y": 138.36,
+      "width": 2,
+      "height": 0.5
+    },
+    {
+      "id": "block-2928eb5e-7d7c-4e18-bb1b-a99067e41827",
+      "material": "wood",
+      "x": 3.25,
+      "y": 143.61,
+      "width": 2,
+      "height": 0.5
+    },
+    {
+      "id": "block-647d426d-41c6-4e04-803e-5eef45436414",
+      "material": "marble",
+      "x": 0.75,
+      "y": 150.57,
+      "width": 1.4,
+      "height": 0.5,
+      "motion": {
+        "enabled": true,
+        "toX": 0.75,
+        "toY": 141.5,
+        "period": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "block-7363bf2a-0348-4af2-bd08-e10e0517b510",
+      "material": "marble",
+      "x": -3.75,
+      "y": 169.91,
+      "width": 1.4,
+      "height": 0.5,
+      "motion": {
+        "enabled": true,
+        "toX": -3.75,
+        "toY": 162.5,
+        "period": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "block-aa0c4961-2c4a-485f-9cb8-44e3eb6f8118",
+      "material": "marble",
+      "x": 3.25,
+      "y": 175.68,
+      "width": 0.89,
+      "height": 6.75
+    },
+    {
+      "id": "block-3018b04a-0170-4bd4-b2b7-16cc70b71482",
+      "material": "marble",
+      "x": -3.25,
+      "y": 236.05,
+      "width": 1.61,
+      "height": 0.75
+    },
+    {
+      "id": "block-9399b242-17de-4ac7-8097-448cda37dfb8",
+      "material": "marble",
+      "x": -3.25,
+      "y": 277.27,
+      "width": 1.4,
+      "height": 0.5
+    },
+    {
+      "id": "block-bbd9d604-cc88-4297-a34b-1600811ef56c",
+      "material": "marble",
+      "x": -4.25,
+      "y": 297.5,
+      "width": 1.4,
+      "height": 0.5,
+      "motion": {
+        "enabled": true,
+        "toX": 4.25,
+        "toY": 297.5,
+        "period": 5,
+        "phase": 0
+      }
+    }
+  ]
+}

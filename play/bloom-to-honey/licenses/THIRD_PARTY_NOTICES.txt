@@ -1,0 +1,8 @@
+Bloom Honey
+Created by Rashid Derev
+
+Nunito, Lilita One and Fredoka are bundled under the SIL Open Font License 1.1.
+Their complete license notices accompany this build.
+
+The artwork and sound are embedded in index.html.
+Sound is synthesized in the browser; no external sound recordings are loaded.

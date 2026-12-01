@@ -1,0 +1,211 @@
+{
+    "source":  "Meta Piano / Meta Open Sound",
+    "license":  "CC0-1.0",
+    "format":  "WAV PCM16 mono 48000 Hz",
+    "conversion":  {
+                       "tool":  "Official opus-tools 0.2 / opusdec, libopus 1.3",
+                       "toolSource":  "https://archive.mozilla.org/pub/opus/win64/opus-tools-0.2-win64.zip",
+                       "gainDb":  2.8175669010922029,
+                       "trimmed":  false,
+                       "originalCodec":  "Ogg Opus",
+                       "runtimeDecoder":  "Direct PCM16 to AudioBuffer"
+                   },
+    "samples":  [
+                    {
+                        "file":  "INSPiano_Vel02_A3_01.wav",
+                        "bytes":  865530,
+                        "sha256":  "dd9b8bc0d248905096950da483bfe48f8c5aa895ca1336be5cfe017c48ff66ad",
+                        "source":  "INSPiano_Vel02_A3_01.ogg",
+                        "sourceSha256":  "ff054d914659168686e8cd1132bfd2e750712ac0ab1735938c18b354592a4f7e"
+                    },
+                    {
+                        "file":  "INSPiano_Vel02_A4_01.wav",
+                        "bytes":  672482,
+                        "sha256":  "25c9c158df3fca3bc54410907df1bc67797b6f909106813b4fcb4e0b27abbe18",
+                        "source":  "INSPiano_Vel02_A4_01.ogg",
+                        "sourceSha256":  "3398d14928df9d0a3708613f116b73d13379ebf28d54503b07c291c07ccf059a"
+                    },
+                    {
+                        "file":  "INSPiano_Vel02_A5_01.wav",
+                        "bytes":  922996,
+                        "sha256":  "d507f9374498161a757b464c198a0eb29f82baa2b320de2407d688999b7b698a",
+                        "source":  "INSPiano_Vel02_A5_01.ogg",
+                        "sourceSha256":  "af47e875c29a74db1c7a449632b93e2f14e1f37c84266ec20946e1718836f9b6"
+                    },
+                    {
+                        "file":  "INSPiano_Vel02_C3_01.wav",
+                        "bytes":  926896,
+                        "sha256":  "52bada19585be5b49ce36c3972c56d1fb0569ed0f05a719da852b16bd94fdc44",
+                        "source":  "INSPiano_Vel02_C3_01.ogg",
+                        "sourceSha256":  "8587080a16be4c8760e85a68abb1a08e2e87044168e3419374de179b1dd9fe6c"
+                    },
+                    {
+                        "file":  "INSPiano_Vel02_C4_01.wav",
+                        "bytes":  869450,
+                        "sha256":  "a4a1e60a8804c72c436dc00d2e278c97d3cfc3753397d127887ecd396730e90c",
+                        "source":  "INSPiano_Vel02_C4_01.ogg",
+                        "sourceSha256":  "363dafd1c915cb2ba205af685740d14e4c5e002b4870abf167e63297782a2a06"
+                    },
+                    {
+                        "file":  "INSPiano_Vel02_C5_01.wav",
+                        "bytes":  821728,
+                        "sha256":  "3124bc75b199627a7038230e25dac1650fe6540304ecf0face99a10494e1dd31",
+                        "source":  "INSPiano_Vel02_C5_01.ogg",
+                        "sourceSha256":  "aade89fe74167e5b761b2c7216bbebd397fe849e7342776b5b2326624b095a72"
+                    },
+                    {
+                        "file":  "INSPiano_Vel02_C6_01.wav",
+                        "bytes":  594820,
+                        "sha256":  "ae200f4a8d6bfeed23d4d9884ed95c7912367dee1407941f8fc571747029afa7",
+                        "source":  "INSPiano_Vel02_C6_01.ogg",
+                        "sourceSha256":  "79c08ebd1197c0c5a418158be251fcfe499ba7f3edd681c0e3b714c0afbf82fa"
+                    },
+                    {
+                        "file":  "INSPiano_Vel02_Ds3_01.wav",
+                        "bytes":  1187644,
+                        "sha256":  "ca461665a011bbbf272edff7d87cc7e4cad10180ab9bfdd0dc2d2da055ef213f",
+                        "source":  "INSPiano_Vel02_Ds3_01.ogg",
+                        "sourceSha256":  "a102e5cd3b11a34d8157487c11ee86d9c7ef1f408a78b8c796985fe12c9dc6a5"
+                    },
+                    {
+                        "file":  "INSPiano_Vel02_Ds4_01.wav",
+                        "bytes":  995988,
+                        "sha256":  "0ed510b39132b07d9c073b929d8b9d32957bf7ea8ae0a5f8c8f81df4eb9fe0ee",
+                        "source":  "INSPiano_Vel02_Ds4_01.ogg",
+                        "sourceSha256":  "ab78ec9a03f79aba165f19d766055eb77cd11ace5a3e75500f3f15937d819339"
+                    },
+                    {
+                        "file":  "INSPiano_Vel02_Ds5_01.wav",
+                        "bytes":  959640,
+                        "sha256":  "7edceba82376c18b8fffa9724faedebba4ef48d94724eef561a97ca06396e0a7",
+                        "source":  "INSPiano_Vel02_Ds5_01.ogg",
+                        "sourceSha256":  "1b7d8008b705055cfcf83f9d87106a1d2e42f27955ff387d4b3a004c750d6aeb"
+                    },
+                    {
+                        "file":  "INSPiano_Vel02_Ds6_01.wav",
+                        "bytes":  425938,
+                        "sha256":  "b2afb2a218f0faed91b3d0c84e12d631e2464360f39ef875d086f986784e6fce",
+                        "source":  "INSPiano_Vel02_Ds6_01.ogg",
+                        "sourceSha256":  "da82db8b1e2404f69dce6ad5d992b5847620a2fd06705bc74b32d8d145b448f9"
+                    },
+                    {
+                        "file":  "INSPiano_Vel02_Fs3_01.wav",
+                        "bytes":  1242358,
+                        "sha256":  "d5d6d0327f7077163a13039d65209a0291f593fe3935a490865c4e5e1fa80233",
+                        "source":  "INSPiano_Vel02_Fs3_01.ogg",
+                        "sourceSha256":  "1abb1a061a9ed572eebafa2fe8ead12eb88c43c67a3f6a8d1f48c9858a939337"
+                    },
+                    {
+                        "file":  "INSPiano_Vel02_Fs4_01.wav",
+                        "bytes":  764342,
+                        "sha256":  "e22b2f532ea9006e31d10af69c022609e408df5ccdbe6debc7c067b9b826019e",
+                        "source":  "INSPiano_Vel02_Fs4_01.ogg",
+                        "sourceSha256":  "67184567b15cb7448f6d6c81c3d892106060f82501261687aaa61483e3abe3e7"
+                    },
+                    {
+                        "file":  "INSPiano_Vel02_Fs5_01.wav",
+                        "bytes":  838466,
+                        "sha256":  "aedd4982cb22922e264f3961d3037e0122a5528adeb30a49d072646f13b0bdf0",
+                        "source":  "INSPiano_Vel02_Fs5_01.ogg",
+                        "sourceSha256":  "9a945da645c020566cb723ad0dde7d09f46a3cb40833a6dd96ef6f58cc3ac3ba"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_A3_01.wav",
+                        "bytes":  946820,
+                        "sha256":  "2e05202e2c4b6baff9ac96d66ad7fa52b29d12b60c323f9606d0dc91bdbfb633",
+                        "source":  "INSPiano_Vel03_A3_01.ogg",
+                        "sourceSha256":  "850826ac767280c8d131f4992fa448b13122b5efb5d3147ff5c7c6d405e1e7f3"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_A4_01.wav",
+                        "bytes":  734198,
+                        "sha256":  "fb267ed36dd6476316ee4348afb18f05a02b84a970fe71549e3498b22bb8b089",
+                        "source":  "INSPiano_Vel03_A4_01.ogg",
+                        "sourceSha256":  "304ffb429312f6a8e8dc7daf141eae3f23b4ddca147022442e9457de3f95b1d8"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_A5_01.wav",
+                        "bytes":  903722,
+                        "sha256":  "9e3e202a176886915eeaa3ea00801ac4008d4cf63f8fff5b17f782e0d3d8b648",
+                        "source":  "INSPiano_Vel03_A5_01.ogg",
+                        "sourceSha256":  "ed791182effecaeab0708f5829ec4cc3fc3172b8b319607091a9a2675d33579c"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_C3_01.wav",
+                        "bytes":  1150918,
+                        "sha256":  "7de02a858f0de68b12bb9ec628e519171526de0805d10d3f1890a1decfc908d6",
+                        "source":  "INSPiano_Vel03_C3_01.ogg",
+                        "sourceSha256":  "cd800dd561d3980c62db9fd48e008821fe374c23ce59abf25749c89ba607f966"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_C4_01.wav",
+                        "bytes":  961268,
+                        "sha256":  "7c48403183090783595d0429c275d666b221150ae65ff56da85ec03955542005",
+                        "source":  "INSPiano_Vel03_C4_01.ogg",
+                        "sourceSha256":  "f6df379bfb60e074fdb640eb33298a3150960b9c27fa9247740036fb8d9b55d6"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_C5_01.wav",
+                        "bytes":  876884,
+                        "sha256":  "9e28dc1d6837d8d75c61f156bf60dd08c1935c6861d3d65ef23cf566ed58ed1a",
+                        "source":  "INSPiano_Vel03_C5_01.ogg",
+                        "sourceSha256":  "d447e6331aa7b37d7405b10531ecbba70211e4e7973e9b55bdae5c307cd88f23"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_C6_01.wav",
+                        "bytes":  654728,
+                        "sha256":  "c68ac495208b51420da404b2a2667d106ff5204b4b2fa13d258c8a0cb501e3a6",
+                        "source":  "INSPiano_Vel03_C6_01.ogg",
+                        "sourceSha256":  "c27cc784044478b9fb0d1e22ea931615f1c57ee9a11ff832a47273ab69bbd23e"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_Ds3_01.wav",
+                        "bytes":  1047448,
+                        "sha256":  "93c30322d38eccbefe765256becd024d5e43a2afa8c9751a63d8563ae9e2c3e5",
+                        "source":  "INSPiano_Vel03_Ds3_01.ogg",
+                        "sourceSha256":  "fa0d69bd458ced1b62ed786719e4a131b853349217fd0c9130f3db927ce5da98"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_Ds4_01.wav",
+                        "bytes":  1238376,
+                        "sha256":  "725e47f83f9ea21a4604a3e73b4af892a74404f3049963dc358b53f7cdefcbfb",
+                        "source":  "INSPiano_Vel03_Ds4_01.ogg",
+                        "sourceSha256":  "93cc871ebf8fbb3aa96e810fadeecb0ef696bd144ac1e11b108bf24e9151e2d9"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_Ds5_01.wav",
+                        "bytes":  1094214,
+                        "sha256":  "b533c9421fa8709154ca155bc96064434743a6ffeea24316f720d32811b0166f",
+                        "source":  "INSPiano_Vel03_Ds5_01.ogg",
+                        "sourceSha256":  "667587de2d943bd26f0f398b095e05f7989f05f2417217cc2b0c34ee41b6d772"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_Ds6_01.wav",
+                        "bytes":  477458,
+                        "sha256":  "376ca66ab17eb578f306ac34e0085056e6e3e96579bb08c1b367073a9000c32f",
+                        "source":  "INSPiano_Vel03_Ds6_01.ogg",
+                        "sourceSha256":  "e097d21b5b5f25c238ca1f6d5e4a1d982090a19fa1773dd9c65428920b795305"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_Fs3_01.wav",
+                        "bytes":  1278874,
+                        "sha256":  "ee0a01beb6794b31d907ae02840dfe5caf0bea86979214a572331389dbb53719",
+                        "source":  "INSPiano_Vel03_Fs3_01.ogg",
+                        "sourceSha256":  "b83a78a96d0da06bf55cf72fbef8c5993b94d493b28dc42ca14027ead9874a51"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_Fs4_01.wav",
+                        "bytes":  1004976,
+                        "sha256":  "47a2fed5f067f7ace9cce1e1361c66a24972da7f7336728e10f03f6812f8447d",
+                        "source":  "INSPiano_Vel03_Fs4_01.ogg",
+                        "sourceSha256":  "ef3cadc2b5c847624b8951f24a486072257b68ba6d02293d8c920295affd1435"
+                    },
+                    {
+                        "file":  "INSPiano_Vel03_Fs5_01.wav",
+                        "bytes":  860632,
+                        "sha256":  "289e0ac55305fdb11b448c1f4ec30c6e232c8c151f388fd8c71da04eca529066",
+                        "source":  "INSPiano_Vel03_Fs5_01.ogg",
+                        "sourceSha256":  "ea22ab8d83c040e229b0ab71877f788710f651dff5ed5a04969ed669cacc8152"
+                    }
+                ]
+}

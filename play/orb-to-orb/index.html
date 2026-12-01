@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f53674" />
+  <title>Orb to Orb</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div class="wrap" id="orb-app-full-v1">
+    <div class="playfield">
+      <canvas width="420" height="710" aria-label="Orb to Orb. Portrait physics puzzle."></canvas>
+    </div>
+    <div class="hint" aria-live="polite">Press PLAY to start.</div>
+  </div>
+  <!-- Ordinary scripts (no modules/fetch/bundler), so VS Code can open this locally. -->
+  <script src="src/levels.js"></script>
+  <script src="src/hazard-motion.js"></script>
+  <script src="src/campaign.js"></script>
+  <script src="src/save.js"></script>
+  <script src="src/settings-ui.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>

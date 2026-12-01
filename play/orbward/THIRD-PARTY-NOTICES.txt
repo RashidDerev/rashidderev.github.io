@@ -1,0 +1,18 @@
+ORBWARD - third-party notices
+
+Three.js r180 / 0.180.0
+Copyright 2010-2025 Three.js Authors
+MIT license. The full license is included at vendor/THREE-LICENSE.txt.
+
+Artwork used by the game:
+assets/roman-fresco-v1.png
+assets/olympus-sky-v1.png
+assets/olympus-mountains-v1.png
+assets/olympus-foothills-v1.png
+These project-specific generated images were created for this game. Creation
+prompts and provenance notes are retained in the source repository.
+Historical photographic fresco experiments are not included in release bundles.
+
+CrazyGames SDK v3 is loaded from its official CDN in portal builds only.
+https://docs.crazygames.com/sdk/intro/
+No third-party advertising, login, or analytics SDKs are otherwise included.

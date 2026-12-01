@@ -1,0 +1,31 @@
+In-game music
+
+さくらさくら (Sakura Sakura) — sakura-shamisen.mp3
+Traditional Japanese song. Arrangement and recording by Satoshi Suzuki
+(鈴木諭 / 音筏), featuring his live minyo shamisen performance.
+Distributed with the game under the artist's terms, with attribution.
+The MP3 is the artist's free BGM edition.
+
+Recording (和風BGM32)
+https://rotmcits.com/wafuubgm/
+
+Artist and usage terms
+https://rotmcits.com/
+https://rotmcits.com/riyoukiyaku/
+
+Earlier synthesized study — sakura-koto.wav
+
+Japanese traditional melody. The melody-only score used here is Tom Potter's
+transcription for the Daisyfield Music Archive, drawn from Rudolf Dittrich's
+Nippon Gakufu (Leipzig, 1894, pp. 4–5). The transcriber placed this score in
+the public domain in 2006.
+
+Score and public-domain dedication
+https://www.daisyfield.com/music/jpm/pdf/NGS04-Sakura-Koto.pdf
+
+Archive rights statement
+https://www.daisyfield.com/music/htm/-genres/japan.htm
+
+Instrumental arrangement and sound rendering made for this game. The string
+tones, pick sounds, accompaniment and reflections are synthesized locally by
+tools/render-sakura.mjs. The file contains no third-party audio samples.

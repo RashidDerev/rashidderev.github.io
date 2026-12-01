@@ -1,0 +1,24 @@
+Human voice recordings
+Author: HaelDB
+Source: Male Grunt/Yelling sounds
+https://opengameart.org/content/male-gruntyelling-sounds
+Original archive: https://opengameart.org/sites/default/files/yelling%20sounds.zip
+License selected: CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+The source page offers CC0 and OGA-BY 3.0 as alternative licenses.
+
+Processed for this game: silence trimming, peak normalization, mono 22050 Hz PCM16.
+pain-player-light.wav: 3grunt3.wav
+pain-player-strong.wav: 3yell3.wav
+death-player.wav: 3grunt6.wav
+pain-enemy-light.wav: 2yell1.wav
+pain-enemy-light-2.wav: 2yell2.wav
+pain-enemy-light-3.wav: 2yell4.wav
+pain-enemy-light-4.wav: 2yell7.wav
+pain-enemy-strong.wav: 2yell3.wav
+pain-enemy-strong-2.wav: 2yell8.wav
+pain-enemy-strong-3.wav: 2yell10.wav
+pain-enemy-strong-4.wav: 2yell11.wav
+death-enemy.wav: 2yell6.wav
+
+Sword air and blade impacts are synthesized locally by src/audio.js.

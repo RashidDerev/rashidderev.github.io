@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-distribution="standalone">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#182230">
+    <meta name="description" content="Cross & Stack is a 3D puzzle of colored beams, matches and cascades. Charge color clears, unlock new colors and grow your board from 3×3 to 5×5.">
+    <title>Cross & Stack</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 37 12v18L20 40 3 30V12Z' fill='%239cda25'/%3E%3Cpath d='m20 2 17 10-17 10L3 12Z' fill='%238ac8ff'/%3E%3Cpath d='M20 22v18L3 30V12Z' fill='%233d75ef'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./styles.css?v=1.0.0">
+  </head>
+  <body>
+    <main id="experience" aria-label="Cross and Stack 3D puzzle">
+      <canvas id="scene" aria-label="Cross and Stack. Hover a cube on a side platform to preview a move, then click to combine. Drag to rotate the scene." tabindex="0"></canvas>
+      <header class="identity" aria-label="Cross and Stack">
+        <h1 class="visually-hidden">Cross &amp; Stack</h1>
+        <img class="identity-logo" src="./assets/branding/cross-stack-logo-diamond.png" width="2172" height="724" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+      </header>
+      <aside class="scoreboard" aria-label="Level 1. Score 0. 90 points to next level.">
+        <div class="level-title"><span>LEVEL</span><strong id="level-number">1</strong></div>
+        <div class="level-divider"></div>
+        <div class="score-label"><i></i>SCORE<i></i></div>
+        <div class="score" aria-hidden="true">0</div>
+        <span id="score-announcement" class="visually-hidden" aria-live="polite" aria-atomic="true">Score 0</span>
+        <div id="level-progress" class="level-progress" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0">
+          <svg class="progress-cube" viewBox="0 0 120 132" aria-hidden="true">
+            <defs>
+              <linearGradient id="cube-top" x2=".8" y2="1"><stop stop-color="#fff0b3"/><stop offset="1" stop-color="#d6ae5a"/></linearGradient>
+              <linearGradient id="cube-left" x2="1" y2="1"><stop stop-color="#e9c67b"/><stop offset="1" stop-color="#a26e2b"/></linearGradient>
+              <linearGradient id="cube-right" x2="1" y2="1"><stop stop-color="#cfa55a"/><stop offset="1" stop-color="#745022"/></linearGradient>
+            </defs>
+            <path d="M60 10 107 37V93L60 120 13 93V37Z" fill="#1c2938" fill-opacity=".7" stroke="#cba96d" stroke-opacity=".25" stroke-width="1.1"/>
+            <path d="M13 93 60 66 107 93M60 66V10" fill="none" stroke="#cba96d" stroke-opacity=".13" stroke-width=".8"/>
+            <g id="progress-cube-fill" opacity="0" stroke="#e6c381" stroke-width=".8" stroke-linejoin="round">
+              <path id="progress-fill-left" d="M13 93 60 120V120L13 93Z" fill="url(#cube-left)"/>
+              <path id="progress-fill-right" d="M60 120 107 93V93L60 120Z" fill="url(#cube-right)"/>
+              <path id="progress-fill-top" d="M60 66 107 93 60 120 13 93Z" fill="url(#cube-top)" stroke="#f8df9a" stroke-width="1.2"/>
+            </g>
+            <path d="M60 10 107 37V93L60 120 13 93V37ZM13 37 60 64 107 37M60 64V120" fill="none" stroke="#e9c887" stroke-opacity=".29" stroke-width="1"/>
+          </svg>
+          <div class="next-goal"><span class="goal-value"><strong id="points-remaining">90</strong><span id="points-unit">points</span></span><span class="next-caption">TO NEXT LEVEL</span></div>
+        </div>
+        <div class="color-track" aria-label="Available colors"><i data-color="blue" title="Blue"></i><i data-color="green" title="Green"></i><i data-color="gold" title="Gold"></i><i data-color="red" class="locked" title="Red · Level 4"></i><i data-color="violet" class="locked" title="Violet · Level 5"></i></div>
+        <div id="color-charges" class="color-charges" role="group" aria-label="Color clears. Each color charges to 30."></div>
+        <nav class="tools" aria-label="Game settings">
+          <button id="help" aria-label="How to Play" title="How to Play">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14.4"/><path d="M13.7 13.5a4.5 4.5 0 0 1 8.7 1.8c0 3.4-4.4 3.7-4.4 7.1"/><path d="M18 26h.01" stroke-width="2.8"/></svg>
+          </button>
+          <button id="sound" aria-label="Mute sound" aria-pressed="true" title="Mute sound">
+            <svg viewBox="0 0 40 36" aria-hidden="true"><path class="speaker-body" d="M5 14h6l8-7v22l-8-7H5Z"/><path class="sound-wave wave-near" d="M25 12c4 3.4 4 8.6 0 12"/><path class="sound-wave wave-far" d="M30 7c7.6 6.4 7.6 15.6 0 22"/></svg>
+          </button>
+        </nav>
+      </aside>
+      <div id="level-announcement" class="level-announcement" role="status" aria-live="polite"><span class="announcement-title"></span><span class="announcement-detail"></span></div>
+      <div id="loading" role="status" aria-label="Loading game"><span></span></div>
+      <p class="creator-credit">Created by <span>Rashid Derev</span></p>
+      <dialog id="help-dialog" lang="en" aria-labelledby="help-title">
+        <button class="close" aria-label="Close instructions">×</button>
+        <p class="eyebrow">CROSS &amp; STACK</p>
+        <h2 id="help-title">How to Play</h2>
+        <p class="help-lead">Aim a beam. Combine the light. Match in three dimensions.</p>
+        <div class="help-cards">
+          <section class="help-card">
+            <svg class="help-illustration" viewBox="0 0 220 150" role="img" aria-label="A selected cube connects to matching crossing and opposite cubes.">
+              <defs>
+                <symbol id="guide-cube" viewBox="0 0 40 46"><path d="m20 1 18 10-18 10L2 11Z" fill="currentColor"/><path d="m2 11 18 10v23L2 34Z" fill="currentColor" opacity=".72"/><path d="m20 21 18-10v23L20 44Z" fill="currentColor" opacity=".46"/><path d="m2 11 18 10 18-10M20 21v23" fill="none" stroke="currentColor" stroke-width=".8" opacity=".65"/></symbol>
+                <pattern id="guide-grid" width="31" height="31" patternUnits="userSpaceOnUse" x="63" y="37"><rect width="28" height="28" rx="2" fill="#263647" stroke="#ba9a5f" stroke-opacity=".22"/></pattern>
+              </defs>
+              <rect x="58" y="32" width="100" height="100" rx="6" fill="#141f2c" stroke="#c6a05d" stroke-opacity=".5"/>
+              <rect x="63" y="37" width="91" height="91" fill="url(#guide-grid)"/>
+              <g class="guide-beam-glow" stroke="#e8c66b" stroke-width="8" opacity=".13"><path d="M37 82h111M180 82h-72M139 27v68"/></g>
+              <g class="guide-rays" fill="none" stroke="#efd48b" stroke-width="1.5"><path d="M37 82h111M180 82h-72M139 27v68"/></g>
+              <use href="#guide-cube" x="11" y="66" width="28" height="33" class="guide-primary" style="color:#f8d36c"/>
+              <use href="#guide-cube" x="178" y="66" width="28" height="33" style="color:#f8d36c"/>
+              <use href="#guide-cube" x="125" y="0" width="28" height="33" style="color:#f8d36c"/>
+              <g fill="#e6c55b" fill-opacity=".16" stroke="#f5df9a" stroke-opacity=".8"><rect x="96" y="70" width="24" height="24" rx="2"/><rect x="127" y="70" width="24" height="24" rx="2"/></g>
+              <text x="109" y="147" text-anchor="middle" class="guide-caption">PREVIEW → CLICK</text>
+            </svg>
+            <div class="help-copy"><span class="help-step">01 · CONNECT</span><h3>Your cube leads</h3><p>Hover a cube on a side platform, then click. Same-color cubes join only where their beams meet yours. A cube directly opposite joins at the middle. Each preview makes <strong>one cube</strong>.</p><p class="help-hint">Parallel lanes stay idle. Used cubes refill from the visible queues.</p></div>
+          </section>
+          <section class="help-card">
+            <svg class="help-illustration" viewBox="0 0 220 150" role="img" aria-label="Three cubes of one color clear in a horizontal line or a vertical stack.">
+              <g class="guide-match" style="color:#6abbff"><use href="#guide-cube" x="13" y="65" width="32" height="38"/><use href="#guide-cube" x="48" y="65" width="32" height="38"/><use href="#guide-cube" x="83" y="65" width="32" height="38"/></g>
+              <g class="guide-match guide-match-vertical" style="color:#bfdf76"><use href="#guide-cube" x="158" y="65" width="34" height="40"/><use href="#guide-cube" x="158" y="42" width="34" height="40"/><use href="#guide-cube" x="158" y="19" width="34" height="40"/></g>
+              <g class="guide-sparks" fill="#d8e8fc"><circle cx="27" cy="66" r="1.5"/><circle cx="40" cy="54" r="1"/><circle cx="66" cy="70" r="2"/><circle cx="88" cy="57" r="1.4"/><circle cx="105" cy="79" r="1"/><circle cx="59" cy="47" r="1.2"/><circle cx="177" cy="28" r="1.5"/><circle cx="158" cy="55" r="1"/><circle cx="191" cy="61" r="1.7"/><circle cx="171" cy="81" r="1.2"/><circle cx="197" cy="36" r="1"/></g>
+              <text x="64" y="129" text-anchor="middle" class="guide-caption">X / Z · SAME HEIGHT</text><text x="175" y="129" text-anchor="middle" class="guide-caption">Y · STACK</text>
+            </svg>
+            <div class="help-copy"><span class="help-step">02 · MATCH</span><h3>Three in a line</h3><p>Match <strong>3 or more</strong> of one color along X, Y or Z. Horizontal matches must share the same height. No diagonals.</p><p>Cleared cubes give <strong>1 point each</strong>. Cubes above fall and may start a cascade. Placing cubes gives no points; shared matches count each cube once.</p></div>
+          </section>
+          <section class="help-card">
+            <svg class="help-illustration" viewBox="0 0 220 150" role="img" aria-label="One layer has no mark, two layers show II, and three layers show a cross and are full.">
+              <use href="#guide-cube" x="18" y="66" width="38" height="44" style="color:#6abbff"/>
+              <use href="#guide-cube" x="88" y="66" width="38" height="44" style="color:#6abbff"/><use href="#guide-cube" x="88" y="40" width="38" height="44" style="color:#f8d36c"/>
+              <text x="107" y="54" text-anchor="middle" class="guide-stack-mark" fill="#ae8f40">II</text>
+              <use href="#guide-cube" x="158" y="66" width="38" height="44" style="color:#6abbff"/><use href="#guide-cube" x="158" y="40" width="38" height="44" style="color:#f8d36c"/><use href="#guide-cube" x="158" y="14" width="38" height="44" style="color:#bfdf76"/>
+              <text x="177" y="29" text-anchor="middle" class="guide-stack-mark" fill="#829b4b">×</text>
+              <text x="37" y="135" text-anchor="middle" class="guide-caption">1 LAYER</text><text x="107" y="135" text-anchor="middle" class="guide-caption">2 LAYERS</text><text x="177" y="135" text-anchor="middle" class="guide-caption">FULL</text>
+            </svg>
+            <div class="help-copy"><span class="help-step">03 · PLAN AHEAD</span><h3>Leave room to grow</h3><p>A cell holds up to <strong>3 cubes</strong>. <strong>II</strong> marks two layers; <strong>×</strong> means full. Full cells are skipped.</p><p>Watch the upcoming colors in each queue. If no cube has a legal move, the run ends — try again.</p></div>
+          </section>
+        </div>
+        <section class="help-unlocks" aria-label="Level unlocks">
+          <div><small>START</small><strong>3 × 3</strong><span>Three colors</span></div>
+          <div><small>LEVEL 4 · 600 POINTS</small><strong><i class="swatch red"></i> Red</strong><span>A fourth queue color</span></div>
+          <div><small>LEVEL 5 · 1,000 POINTS</small><strong><i class="swatch violet"></i> 5 × 5 + violet</strong><span>A fifth color + wild cubes</span></div>
+        </section>
+        <p class="help-progression">Level targets: <strong>90 → 300 → 600 → 1,000 → 1,500</strong>. After Level 6, gain a level every <strong>500 points</strong>. Your score and stacks carry over. New colors enter the queues; colors already shown stay the same. Matches still need only three on the larger board.</p>
+        <div class="help-wild"><span class="wild-symbol" aria-hidden="true">✦</span><p><strong>4+ in one line creates a wild.</strong> On the 5 × 5 board, a line of four or five leaves a wild where the new cube completed the match. Look for a <strong>glowing rainbow cube with a star</strong> and swirling particles inside. Falling cubes can trigger one too. A wild matches any one color along X, Y or Z. Each cleared cube gives <strong>1 point</strong>; creating a wild gives no extra points.</p></div>
+        <section class="help-color-clear">
+          <svg viewBox="0 0 115 125" aria-hidden="true">
+            <g class="guide-match" style="color:#c6e77c"><use href="#guide-cube" x="7" y="13" width="37" height="43"/><use href="#guide-cube" x="40" y="36" width="37" height="43"/><use href="#guide-cube" x="73" y="13" width="37" height="43"/></g>
+            <g class="guide-sparks" fill="#d8f3a8"><circle cx="19" cy="17" r="1.5"/><circle cx="51" cy="23" r="1"/><circle cx="67" cy="40" r="1.5"/><circle cx="91" cy="12" r="1.2"/><circle cx="98" cy="48" r="1.6"/></g>
+            <text x="58" y="108" text-anchor="middle" class="guide-caption">30 → COLOR CLEAR</text>
+          </svg>
+          <div><h3>Charge a color. Clear it everywhere.</h3><p>Each matched colored cube fills its own meter. At <strong>30</strong>, all cubes of that color on the board and active side platforms dissolve for <strong>1 point each</strong>. Queues stay in order and refill cleared sources. The meter resets to <strong>0</strong>; its own clear does not recharge it. Wild cubes add score but do not charge a color.</p></div>
+        </section>
+        <div class="help-controls"><span><kbd>Drag</kbd> Orbit</span><span><kbd>↑ ↓ ← →</kbd> Rotate</span><span><kbd>Home</kbd> Reset view</span></div>
+        <p class="help-sound-note">Click anywhere or press a key to start sound. Use the speaker button to mute.</p>
+        <p class="help-sound-note">Your run saves automatically in this browser. Reload to continue.</p>
+      </dialog>
+      <dialog id="pause-dialog" aria-labelledby="pause-title">
+        <h2 id="pause-title">Paused</h2>
+        <button id="resume" type="button">Resume</button>
+      </dialog>
+      <dialog id="game-over-dialog" aria-labelledby="game-over-title">
+        <p class="eyebrow">CROSS &amp; STACK</p>
+        <h2 id="game-over-title">No more moves</h2>
+        <p>No new cubes can be placed. Try again for a fresh start.</p>
+        <p class="final-score-label">Score <strong id="final-score">0</strong></p>
+        <button id="retry" type="button">Try again</button>
+      </dialog>
+      <div id="error" hidden><p>This game requires WebGL 2.</p><p>Please use a modern browser with hardware acceleration enabled.</p></div>
+    </main>
+    <script type="module" src="./scene.js?v=1.0.0"></script>
+  </body>
+</html>

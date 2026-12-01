@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="orbward-controls" content="auto">
+  <meta name="orbward-platform" content="standalone">
+  <meta name="description" content="Guide a marble orb up an ancient temple. Aim your jumps, master the bounce, and land in the summit bowl.">
+  <title>ORBWARD</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #eeeae1;
+      --panel: #fbf8f2;
+      --line: #d9d2c6;
+      --text: #302f2c;
+      --muted: #5d5d56;
+      --amber: #735633;
+      --ui-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+      --ui-safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+      --ui-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+      --ui-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+      --mono: "IBM Plex Mono", Consolas, monospace;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--text);
+      background: var(--background);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: radial-gradient(ellipse at 44% 0%, #faf8f3, var(--background) 70%);
+      user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    button, input { font: inherit; }
+    button {
+      color: var(--text);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 4px;
+    }
+    .app {
+      --arena-height: clamp(410px, calc(100dvh - 94px), 1040px);
+      --game-width: clamp(295px, calc(var(--arena-height) * 0.87), 700px);
+      width: min(100%, calc(var(--game-width) + 52px));
+      padding: 16px 26px 12px; margin: auto;
+    }
+    .touch-hint { display: none; }
+    .touch-controls .mouse-hint { display: none; }
+    .touch-controls .touch-hint { display: inline-flex; font-size: 12px; }
+    .touch-hint > span { display: block; white-space: nowrap; line-height: 1.3; }
+    .touch-aim { font-weight: 600; }
+    .touch-release { opacity: .85; }
+    .touch-controls .arena { grid-template-columns: 0 minmax(0, 1fr); }
+    .touch-controls .altitude { display: none; }
+    .phone-preview canvas { cursor: grab; }
+    .phone-preview canvas[data-aiming="true"] { cursor: grabbing; }
+    .phone-aim-point { position: absolute; z-index: 2; width: 30px; height: 30px; margin: -15px;
+      border: 2px solid #a27b3aaa; border-radius: 50%; background: #d7ba7026;
+      pointer-events: none; }
+    .layout { display: block; }
+    .game {
+      border: 1px solid var(--line); border-radius: 15px; background: var(--panel);
+      box-shadow: 0 12px 30px #554a3810;
+    }
+    .game { overflow: hidden; container-type: inline-size; }
+    .arena {
+      --scale-width: 64px;
+      display: grid; grid-template-columns: var(--scale-width) minmax(0, 1fr);
+      height: var(--arena-height);
+    }
+    .playfield {
+      grid-column: 2; grid-row: 1; position: relative; min-width: 0; min-height: 0;
+      background: linear-gradient(#b1c8e0, #e8f0f5);
+    }
+    canvas { width: 100%; height: 100%; display: block; cursor: none; touch-action: none;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .banner {
+      position: absolute; top: 13px; left: 50%; transform: translateX(-50%);
+      width: max-content; max-width: calc(100% - 20px); padding: 9px 14px; border-radius: 20px;
+      background: #fcf8efed; border: 1px solid #ffffff; box-shadow: 0 4px 12px #3d3a2926;
+      font-size: 12px; text-align: center; color: var(--text); pointer-events: none;
+    }
+    .altitude {
+      grid-column: 1; grid-row: 1;
+      display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+      justify-items: center; gap: 15px; padding: 17px 3px 15px;
+      border-right: 1px solid var(--line); background: linear-gradient(105deg, #eee8de, #f9f5ee);
+    }
+    .altitude-goal {
+      display: grid; justify-items: center; gap: 5px;
+      color: var(--amber); font: 11px var(--mono); white-space: nowrap;
+    }
+    .altitude-flag { position: relative; width: 18px; height: 17px; }
+    .altitude-flag::before { content: ""; position: absolute; inset: 0 auto 0 3px; width: 1.5px; border-radius: 1px; background: #665237; }
+    .altitude-flag::after { content: ""; position: absolute; inset: 1px 0 auto 4px; height: 10px; background: linear-gradient(90deg, #ae8857, #725234); clip-path: polygon(0 0, 100% 44%, 0 100%); }
+    .altitude output { color: var(--text); font: 11px var(--mono); white-space: nowrap; }
+    .altitude-track {
+      --position: 0%;
+      position: relative; width: 4px; height: 100%; border-radius: 4px;
+      background: repeating-linear-gradient(0deg, #9c9387 0 1px, #d5ccbf 1px 25%);
+    }
+    .altitude-track::before {
+      content: ""; position: absolute; inset: auto 0 0; height: var(--position);
+      border-radius: inherit; background: #92734f;
+    }
+    .altitude-track::after {
+      content: ""; position: absolute; left: 50%; bottom: var(--position);
+      width: 14px; height: 14px; transform: translate(-50%, 50%); border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, #fffdf8, #eee4d4 48%, #a0907c 100%);
+      border: 1px solid #9b8c7a; box-shadow: 0 2px 4px #554b3855;
+    }
+    .controls {
+      display: grid; grid-template-columns: auto minmax(24px, 1fr) auto minmax(24px, 1fr) auto; align-items: center;
+      gap: 0; padding: 13px 16px; border-top: 1px solid var(--line);
+      background: linear-gradient(#f5f0e8, #fbf8f2);
+    }
+    .control-divider { justify-self: center; width: 1px; height: 28px; background: #d5caba; pointer-events: none; }
+    .route-actions { display: flex; align-items: center; gap: 5px; justify-self: start; }
+    .route-actions .quiet { min-height: 34px; padding: 7px 9px; font-size: 12px; color: #735633; }
+    .route-actions .quiet[aria-pressed="true"] { background: #e6dac752; border-color: #c6b598; box-shadow: inset 0 1px 2px #a28e6d12; }
+    .route-actions .quiet:disabled { opacity: .6; cursor: wait; }
+    .footer-actions { display: flex; align-items: center; gap: 8px; justify-self: end; }
+    .footer-actions svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .jump-hint { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 28px;
+      gap: 10px; padding: 0; color: #74674f;
+      user-select: none; pointer-events: none; transition: opacity .15s; }
+    .jump-hint[data-ready="false"] { opacity: .48; }
+    .jump-hint[data-aiming="true"] { color: #946d32; }
+    .jump-word { font-size: 14px; font-weight: 600; letter-spacing: .14em; }
+    .input-hints { display: flex; align-items: center; gap: 7px; font-size: 11px; letter-spacing: .01em; }
+    .input-hints kbd { font-size: 10px; padding: 1px 6px; border-radius: 4px; }
+    .mouse-icon { width: 14px; height: 18px; overflow: visible; }
+    .mouse-icon .left-button { fill: currentColor; opacity: .8; }
+    .victory { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 18px; background: radial-gradient(ellipse, #fff8e128, transparent 75%); }
+    .victory-card { position: relative; width: min(100%, 350px); padding: clamp(23px, 5vw, 32px) 25px; text-align: center; border: 1px solid #fffdf5; border-radius: 12px; color: #554b3b; background: linear-gradient(140deg, #fffdf4f5, #f3ead8eb); box-shadow: 0 24px 70px #5c503e3d, inset 0 0 30px #ffffff8c; backdrop-filter: blur(8px); animation: summit-in .65s ease-out both; }
+    .victory-card::before { content: ""; position: absolute; inset: 9px; border: 1px solid #b89c6566; border-radius: 5px; pointer-events: none; }
+    .victory-corner { position: absolute; width: 25px; height: 25px; color: #b39353; opacity: .6; pointer-events: none; }
+    .victory-corner.tl { top: 9px; left: 9px; }
+    .victory-corner.tr { top: 9px; right: 9px; transform: rotate(90deg); }
+    .victory-corner.br { bottom: 9px; right: 9px; transform: rotate(180deg); }
+    .victory-corner.bl { bottom: 9px; left: 9px; transform: rotate(270deg); }
+    .victory-card::after { content: "◆"; display: block; margin: 16px auto 0; color: #b39460; font-size: 9px; letter-spacing: 18px; text-indent: 18px; }
+    .victory-wreath { width: 82px; height: 53px; margin: 0 auto; display: block; color: #b79456; filter: drop-shadow(0 1px 0 #fff); }
+    .victory-eyebrow { margin: 14px 0 7px; font-size: 10px; letter-spacing: .18em; }
+    .victory-title { margin: 0; font: 500 clamp(30px, 7vw, 42px)/1.12 "Palatino Linotype", "Book Antiqua", Georgia, serif; letter-spacing: .12em; text-indent: .12em; text-shadow: 0 1px 0 #fff, 0 -1px 0 #a18b6b30; }
+    .victory-title span { display: block; }
+    .victory-ornament { display: block; width: 142px; height: 18px; margin: 12px auto 17px; color: #b39458; }
+    .victory-result { min-height: 32px; margin: 0 0 17px; color: #7b6c55; font-size: 12px; line-height: 1.5; }
+    .victory-again { min-height: 40px; min-width: 156px; max-width: 100%; padding: 9px 28px; border: 1px solid #d7c6a7; border-radius: 22px; background: #645e53; color: #fffaf1; font-size: 13px; }
+    .victory-again:hover { background: #7c715f; }
+    @keyframes summit-in { from { opacity: 0; transform: translateY(15px) scale(.93); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .victory-card { animation: none; } }
+    kbd {
+      border: 1px solid #c6baaa; border-radius: 4px; font: 11px var(--mono);
+      padding: 2px 5px; color: var(--muted); white-space: nowrap;
+    }
+    .jump-hint kbd { color: inherit; border-color: currentColor; font-weight: 600; }
+    .quiet {
+      padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line);
+      background: transparent; font-size: 13px;
+    }
+    .quiet:hover { background: #eee6da; }
+    .quiet { min-height: 38px; }
+    .restart { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+    .sound-toggle { width: 38px; padding: 0; display: grid; place-items: center; border-radius: 50%; }
+    .sound-toggle[data-muted="true"] .sound-waves, .sound-toggle[data-muted="false"] .sound-slash { display: none; }
+    .sound-toggle[data-muted="true"] { color: #a39785; }
+    .storage-notice { margin: 0; padding: 8px 14px; color: var(--muted); font-size: 12px; }
+    h2 { margin: 0 0 16px; font-size: 15px; font-weight: 680; }
+    .touch-hint { flex-direction: column; align-items: center; gap: 1px; }
+    @media (max-width: 800px) {
+      .app {
+        --arena-height: clamp(270px, calc(100dvh - 100px - var(--ui-safe-top) - var(--ui-safe-bottom)), 940px);
+        width: min(100%, calc(var(--game-width) + 12px));
+        padding: max(10px, var(--ui-safe-top)) max(6px, var(--ui-safe-right))
+          max(12px, var(--ui-safe-bottom)) max(6px, var(--ui-safe-left));
+      }
+      .arena { --scale-width: 54px; }
+    }
+    @media (max-width: 430px) {
+      .arena { --scale-width: 46px; }
+      .altitude { gap: 12px; padding: 13px 1px; }
+      .altitude-goal, .altitude output { font-size: 10px; }
+    }
+    @media (orientation: landscape) and (max-width: 800px) and (max-height: 540px) {
+      .app { --arena-height: max(230px, calc(100dvh - 96px)); padding-block: 6px; }
+      .altitude { padding-block: 8px; }
+      .controls { padding-block: 8px; }
+    }
+    @container (max-width: 600px) {
+      .controls { grid-template-columns: auto minmax(14px, 1fr) auto minmax(14px, 1fr) auto; padding-inline: 12px; }
+      .jump-hint { flex-direction: column; gap: 4px; }
+      .jump-word { font-size: 12px; }
+      .input-hints { font-size: 10px; gap: 5px; }
+      .route-actions .quiet { font-size: 11px; padding-inline: 7px; }
+    }
+    @container (max-width: 540px) {
+      .restart { width: 38px; padding: 0; }
+      .restart-text, #restart kbd { display: none; }
+    }
+    @container (max-width: 390px) {
+      .controls { grid-template-columns: auto minmax(10px, 1fr) auto minmax(10px, 1fr) auto; padding-inline: 8px; }
+      .route-actions { gap: 3px; }
+      .route-actions .quiet { font-size: 10px; padding-inline: 5px; }
+      .jump-word { font-size: 11px; }
+      .input-hints { gap: 5px; }
+      .input-hints kbd { padding-inline: 4px; }
+      .mouse-hint > span { display: none; }
+      .footer-actions { gap: 6px; }
+      .footer-actions .quiet { width: 34px; min-height: 34px; }
+      .touch-hint { font-size: 10px; }
+      .touch-controls .touch-hint { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="layout">
+      <section class="game" aria-label="Game">
+        <div class="arena">
+          <div class="altitude">
+            <div class="altitude-goal"><span class="altitude-flag" aria-hidden="true"></span><span id="finishHeight"></span></div>
+            <div class="altitude-track" id="altitudeTrack" role="meter" aria-label="Height above ground" aria-valuemin="0" aria-valuenow="0"></div>
+            <output id="height" aria-label="Current height" aria-live="off">0</output>
+          </div>
+          <div class="playfield">
+            <canvas id="world" tabindex="0" aria-label="Game area. Aim and jump."></canvas>
+            <div class="banner" id="banner" role="status">Loading 3D…</div>
+            <div class="victory" id="victory" role="region" aria-labelledby="victoryTitle" aria-live="polite" hidden>
+              <div class="victory-card">
+                <svg class="victory-corner tl" viewBox="0 0 28 28" aria-hidden="true"><path d="M1 27V1h26v10H11v15h10v-8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+                <svg class="victory-corner tr" viewBox="0 0 28 28" aria-hidden="true"><path d="M1 27V1h26v10H11v15h10v-8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+                <svg class="victory-corner br" viewBox="0 0 28 28" aria-hidden="true"><path d="M1 27V1h26v10H11v15h10v-8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+                <svg class="victory-corner bl" viewBox="0 0 28 28" aria-hidden="true"><path d="M1 27V1h26v10H11v15h10v-8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+                <svg class="victory-wreath" viewBox="0 0 100 64" aria-hidden="true">
+                  <g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M47 59C13 53 9 25 25 5M53 59C87 53 91 25 75 5"/><path d="M23 40Q6 40 9 27Q21 27 23 40ZM31 51Q13 55 14 42Q27 39 31 51ZM19 27Q7 21 14 11Q26 17 19 27ZM23 16Q18 4 29 2Q34 13 23 16ZM77 40Q94 40 91 27Q79 27 77 40ZM69 51Q87 55 86 42Q73 39 69 51ZM81 27Q93 21 86 11Q74 17 81 27ZM77 16Q82 4 71 2Q66 13 77 16Z"/></g>
+                  <circle cx="50" cy="6.5" r="5.25" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M36 23h28q-1 16-14 17-13-1-14-17Zm14 17v7m-8 0h16" fill="none" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <p class="victory-eyebrow">CONGRATULATIONS</p>
+                <h2 class="victory-title" id="victoryTitle" lang="la"><span>GLORIA</span> <span>VICTORI</span></h2>
+                <svg class="victory-ornament" viewBox="0 0 170 22" aria-hidden="true"><path d="M1 18V4h24v14H9v-8h9M29 18V4h24v14H37v-8h9M57 18V4h24v14H65v-8h9M85 18V4h24v14H93v-8h9M113 18V4h24v14h-16v-8h9M141 18V4h24v14h-16v-8h9" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                <p class="victory-result" id="victoryResult"></p>
+                <button class="victory-again" id="playAgain" type="button">Play again</button>
+              </div>
+            </div>
+            <noscript>Enable JavaScript to play.</noscript>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="route-actions" role="group" aria-label="Plate layout">
+            <button class="quiet default-route" id="defaultRoute" type="button" title="Restore the hand-crafted default layout" aria-pressed="true">Default</button>
+            <button class="quiet randomize" id="randomize" type="button" title="Generate and save a new plate layout" aria-label="Randomize plates and start a new ascent" aria-pressed="false">Randomize plates</button>
+          </div>
+          <span class="control-divider" aria-hidden="true"></span>
+          <div class="jump-hint" id="jumpHint" aria-label="Aim and jump">
+            <span class="jump-word">JUMP</span>
+            <span class="input-hints mouse-hint" aria-hidden="true"><kbd>Space</kbd><span>or</span><svg class="mouse-icon" viewBox="0 0 16 22"><path class="left-button" d="M8 1C4 1 1 4 1 8v2h7z"/><rect x="1" y="1" width="14" height="20" rx="7" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1v9M1 10h14" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>Left click</span></span>
+            <span class="touch-hint" aria-hidden="true"><span class="touch-aim" id="touchAimLabel">Hold to aim</span><span class="touch-release">Release to jump</span></span>
+          </div>
+          <span class="control-divider" aria-hidden="true"></span>
+          <div class="footer-actions">
+            <button class="quiet sound-toggle" id="soundToggle" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound" data-muted="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="sound-waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="sound-slash" d="m4 3 17 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+            <button class="quiet restart" id="restart" type="button" aria-label="Restart run" title="Restart run (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a8 8 0 1 1-1 7M5 3v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="restart-text">Restart</span><kbd>R</kbd></button>
+          </div>
+        </div>
+        <p class="storage-notice" id="storageNotice" role="status" hidden>Local saving is unavailable.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module">
+    import { createWorld } from "./scripts/world.mjs";
+    import { loadGameProject, boxX, boxY, projectFingerprint, RANDOM_KEY, PREVIEW_KEY, MODE_KEY, PHONE_PREVIEW_KEY } from "./scripts/level.mjs";
+    import { createPhysics, STEP } from "./scripts/physics.mjs";
+    import { createRandomProject } from "./scripts/generator.mjs";
+    import { createInputMode } from "./scripts/input-mode.mjs";
+    import { connectPlatform } from "./scripts/platform.mjs";
+
+    const RUN_PARAMS = new URLSearchParams(location.search);
+    const IS_PHONE_PREVIEW = RUN_PARAMS.get("phone") === "1";
+    const IS_PREVIEW = IS_PHONE_PREVIEW || RUN_PARAMS.get("preview") === "1";
+    const IS_SECTION_TEST = !IS_PHONE_PREVIEW && IS_PREVIEW && RUN_PARAMS.has("start");
+    const NO_PROGRESS = IS_SECTION_TEST || IS_PHONE_PREVIEW;
+    document.documentElement.classList.toggle("phone-preview", IS_PHONE_PREVIEW);
+    const inputMode = createInputMode({ phonePreview: IS_PHONE_PREVIEW });
+    const platform = await connectPlatform();
+    inputMode.useDeviceType(platform.deviceType);
+    platform.loadingStart();
+    const loadedLevel = await loadGameProject(IS_PREVIEW, RUN_PARAMS.get("random") === "1", IS_PHONE_PREVIEW);
+    const LEVEL = loadedLevel.project;
+
+    "use strict";
+
+    const RADIUS = LEVEL.physics.radius;
+    const WALL = LEVEL.wall;
+    const WALL_DEPTH = 2.2;
+    const PLATFORM_FRONT = -0.72;
+    const TAU = Math.PI * 2;
+    const INITIAL_ANGLE = Math.PI * 0.375;
+    const DEFAULTS = Object.freeze({ gravity: LEVEL.physics.gravity, speed: LEVEL.physics.speed });
+    const SAVE_KEY = IS_PREVIEW ? "jump-up-preview-progress" : "jump-up-progress";
+    const SAVE_VERSION = 9;
+    const ROUTE_ID = loadedLevel.routeId;
+    const MUTE_KEY = IS_PHONE_PREVIEW ? "jump-up-phone-muted" : "jump-up-muted";
+    const { ground, surfaces, platforms, finish, bowl, placeBall, makeJump, advance } = createPhysics(LEVEL);
+    const testStart = IS_SECTION_TEST
+      ? platforms.find((block) => block.id === RUN_PARAMS.get("start")) ?? ground : ground;
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    const physics = DEFAULTS;
+    const get = (id) => document.getElementById(id);
+    const canvas = get("world");
+    let world;
+    try {
+      world = createWorld({ canvas, surfaces, finish, radius: RADIUS, wall: WALL,
+        front: PLATFORM_FRONT, back: WALL_DEPTH, boxX, boxY, frescoOpacity: LEVEL.scene.frescoOpacity });
+      world.setAzimuth(LEVEL.physics.azimuth);
+    } catch (error) {
+      get("banner").textContent = "3D is unavailable. Open the game in a browser with WebGL 2 support.";
+      get("banner").hidden = false;
+      canvas.style.pointerEvents = "none";
+      throw error;
+    }
+    const jumpHint = get("jumpHint");
+    function syncInputLayout() {
+      const touch = inputMode.mobile;
+      document.documentElement.classList.toggle("touch-controls", touch);
+      const instructions = touch
+        ? "Hold to aim. Drag to adjust. Release to jump."
+        : "Aim with the mouse. Jump with Space or left click.";
+      jumpHint.setAttribute("aria-label", instructions);
+      canvas.setAttribute("aria-label", "Game area. " + instructions);
+    }
+    inputMode.onChange(() => { cancelAimGesture(); syncInputLayout(); });
+    syncInputLayout();
+    const banner = get("banner");
+    const height = get("height");
+    const altitudeTrack = get("altitudeTrack");
+    const storageNotice = get("storageNotice");
+    const units = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
+    altitudeTrack.setAttribute("aria-valuemax", finish.y);
+    get("finishHeight").textContent = units.format(finish.y);
+    get("defaultRoute").setAttribute("aria-pressed", String(!loadedLevel.isRandom));
+    get("randomize").setAttribute("aria-pressed", String(Boolean(loadedLevel.isRandom)));
+
+    const ball = {};
+    let time, angle, won, lastFrame, accumulator;
+    let cameraY, viewWidth, viewHeight, scale, groundLine;
+    let aimPointer = null;
+    let aimGesture = null;
+    let lastStored = null;
+    let lastSaveAt = 0;
+    let generating = false;
+    let graphicsReady = true;
+    let sceneReady = false;
+    let assetsReady = false;
+    world.ready.then(() => { assetsReady = true; });
+
+    function saveProgress(claim = false) {
+      // Section tests and the phone demo do not replace saved runs.
+      if (NO_PROGRESS) return;
+      try {
+        const current = window.localStorage.getItem(SAVE_KEY);
+        // An inactive tab must not replace progress from the tab being played.
+        if (!claim && current !== lastStored) return;
+        const snapshot = JSON.stringify({
+          version: SAVE_VERSION, route: ROUTE_ID, x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy,
+          supportId: ball.support?.id ?? null, supportY: ball.support?.y ?? null,
+          bowlEntered: Boolean(ball.bowlEntered), won, time, angle, cameraY, physics
+        });
+        if (snapshot !== current) window.localStorage.setItem(SAVE_KEY, snapshot);
+        lastStored = snapshot;
+        storageNotice.hidden = true;
+      } catch {
+        storageNotice.hidden = false;
+      }
+    }
+
+    function restoreProgress() {
+      try {
+        lastStored = window.localStorage.getItem(SAVE_KEY);
+      } catch {
+        storageNotice.hidden = false;
+        return;
+      }
+      if (!lastStored) return;
+
+      let snapshot;
+      try {
+        snapshot = JSON.parse(lastStored);
+      } catch {
+        return;
+      }
+      const sameRoute = [6, 7, 8, SAVE_VERSION].includes(snapshot?.version) && snapshot.route === ROUTE_ID;
+      const olderRoute = ROUTE_ID === "greek-300-v2" && (snapshot?.version === 1 || (snapshot?.version === 2 && snapshot.route === "ascent-200")
+        || (snapshot?.version === 3 && snapshot.route === "greek-200-v1")
+        || (snapshot?.version === 4 && snapshot.route === "greek-200-v2")
+        || (snapshot?.version === 5 && snapshot.route === "greek-300-v1"));
+      if ((!sameRoute && !olderRoute) ||
+          ![snapshot.x, snapshot.y, snapshot.vx, snapshot.vy, snapshot.time, snapshot.angle].every(Number.isFinite) ||
+          snapshot.time < 0 || Math.abs(snapshot.x) > WALL || snapshot.y < 0) return;
+
+      const x = clamp(snapshot.x, -WALL + RADIUS, WALL - RADIUS);
+      let support = snapshot.version === SAVE_VERSION && snapshot.won && snapshot.supportId === bowl.support.id ? bowl.support
+        : snapshot.supportY === 0 ? ground
+        : platforms.find((platform) => (snapshot.supportId ? platform.id === snapshot.supportId : platform.y === snapshot.supportY) &&
+          x >= boxX(platform, snapshot.time) - platform.width / 2 && x <= boxX(platform, snapshot.time) + platform.width / 2);
+      if (olderRoute) {
+        // Transfer an older layout to a safe ledge at or below the saved altitude.
+        const altitude = Math.min(finish.y - .01, snapshot.supportY ?? snapshot.y - RADIUS);
+        support = platforms.findLast((platform) => platform.y <= altitude) ?? ground;
+      }
+      if (support) placeBall(ball, support, olderRoute && support !== ground ? boxX(support, snapshot.time) : x, snapshot.time);
+      else Object.assign(ball, { x, y: Math.max(RADIUS, snapshot.y), vx: snapshot.vx, vy: snapshot.vy, support: null });
+      time = snapshot.time;
+      angle = snapshot.angle % TAU;
+      cameraY = !olderRoute && Number.isFinite(snapshot.cameraY) ? Math.max(0, snapshot.cameraY) : Math.max(0, ball.y - RADIUS);
+      won = !olderRoute && snapshot.version === SAVE_VERSION && Boolean(snapshot.won) && support === bowl.support;
+      ball.bowlEntered = !support && snapshot.version === SAVE_VERSION && Boolean(snapshot.bowlEntered);
+      // Old flag saves and section starts must not leave a sphere inside the solid base.
+      if (support === finish) {
+        Object.assign(ball, { x: bowl.x, y: bowl.rimY + RADIUS + .15, vx: 0, vy: 0, support: null });
+      }
+      if (won) setBanner("Summit reached!");
+      syncControls();
+    }
+
+    function resetRun() {
+      cancelAimGesture();
+      time = 0;
+      placeBall(ball, testStart, boxX(testStart, time), time);
+      if (testStart === finish) Object.assign(ball, { x: bowl.x, y: bowl.rimY + RADIUS + .15, support: null });
+      angle = INITIAL_ANGLE;
+      cameraY = Math.max(0, ball.y - RADIUS);
+      won = false;
+      accumulator = 0;
+      setBanner(IS_SECTION_TEST ? `TEST · ${units.format(ball.y - RADIUS)} · R to restart here` : "");
+      syncControls();
+    }
+
+    function setBanner(message) {
+      banner.textContent = message;
+      banner.hidden = !message;
+    }
+
+    async function randomizeLevel() {
+      if (generating) return;
+      cancelAimGesture();
+      generating = true;
+      platform.setPlaying(false);
+      const button = get("randomize"), winButton = get("playAgain");
+      button.disabled = winButton.disabled = get("defaultRoute").disabled = true;
+      syncControls();
+      setBanner("Building a new route…");
+      let shownProgress = 0;
+      try {
+        const project = await createRandomProject(LEVEL, { onProgress(value) {
+          shownProgress = Math.max(shownProgress, Math.round(value * 100));
+          button.textContent = shownProgress + "%";
+        } });
+        const query = new URLSearchParams();
+        if (IS_PHONE_PREVIEW) {
+          sessionStorage.setItem(PHONE_PREVIEW_KEY, JSON.stringify({
+            baseId: projectFingerprint(loadedLevel.baseProject), project
+          }));
+          query.set("phone", "1");
+        } else if (IS_PREVIEW) {
+          localStorage.setItem(PREVIEW_KEY, JSON.stringify(project));
+          query.set("preview", "1");
+        } else {
+          localStorage.setItem(RANDOM_KEY, JSON.stringify({
+            baseId: projectFingerprint(loadedLevel.baseProject), project
+          }));
+          localStorage.setItem(MODE_KEY, "random");
+        }
+        query.set("new", crypto.randomUUID());
+        if (RUN_PARAMS.has("controls")) query.set("controls", RUN_PARAMS.get("controls"));
+        location.assign(location.pathname + "?" + query);
+      } catch (error) {
+        generating = false;
+        button.disabled = winButton.disabled = get("defaultRoute").disabled = false;
+        button.textContent = "Randomize plates";
+        syncControls();
+        setBanner(error.message);
+      }
+    }
+
+    function syncControls() {
+      jumpHint.setAttribute("data-ready", String(Boolean(ball.support) && !won && !generating));
+      get("victory").hidden = !won;
+      get("playAgain").textContent = IS_SECTION_TEST ? "Try again" : "Play again";
+      if (won) get("victoryResult").textContent = "A beautiful ascent. The summit is yours.";
+      platform.setPlaying(sceneReady && graphicsReady && !won && !generating);
+    }
+
+    function updateAim() {
+      if (!aimPointer || !ball.support || won || !scale) return;
+      const bounds = canvas.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const x = (aimPointer.x - bounds.left) * viewWidth / bounds.width;
+      const y = (aimPointer.y - bounds.top) * viewHeight / bounds.height;
+      const [ballX, ballY] = point(ball.x, ball.y);
+      if ((x - ballX) ** 2 + (y - ballY) ** 2 < 4) return;
+      const target = world.unproject(x, y);
+      if (target) angle = Math.atan2(target.y - ball.y, target.x - ball.x);
+    }
+
+    let audioContext, sandNoise, masterGain;
+    let muted = readSoundPreference();
+    const lastImpactAt = { hard: -Infinity, sand: -Infinity, wood: -Infinity };
+
+    function readSoundPreference() {
+      try { return window.localStorage.getItem(MUTE_KEY) === "true"; }
+      catch { return false; }
+    }
+
+    function updateSoundControl() {
+      const toggle = get("soundToggle");
+      const label = muted ? "Unmute sound" : "Mute sound";
+      toggle.setAttribute("aria-pressed", String(muted));
+      toggle.setAttribute("aria-label", label);
+      toggle.setAttribute("title", label);
+      toggle.setAttribute("data-muted", String(muted));
+    }
+
+    function toggleSound() {
+      muted = !muted;
+      if (!muted) enableAudio();
+      if (masterGain) {
+        const at = audioContext.currentTime;
+        masterGain.gain.cancelScheduledValues(at);
+        masterGain.gain.setTargetAtTime(muted ? 0 : 1, at, .01);
+      }
+      try { window.localStorage.setItem(MUTE_KEY, String(muted)); }
+      catch { /* Sound still toggles when local storage is unavailable. */ }
+      updateSoundControl();
+      canvas.focus({ preventScroll: true });
+    }
+
+    function enableAudio() {
+      if (muted) return;
+      try {
+        if (!audioContext) {
+          const Audio = window.AudioContext ?? window.webkitAudioContext;
+          if (!Audio) return;
+          audioContext = new Audio();
+          masterGain = audioContext.createGain();
+          masterGain.connect(audioContext.destination);
+        }
+        if (audioContext.state !== "running") audioContext.resume().catch(() => {});
+      } catch {
+        // Audio is optional when the browser or device blocks playback.
+      }
+    }
+
+    function soundEnvelope(gain, at, volume, duration) {
+      gain.setValueAtTime(0.0001, at);
+      gain.linearRampToValueAtTime(volume, at + 0.005);
+      gain.exponentialRampToValueAtTime(0.0001, at + duration);
+    }
+
+    function playTone(type, startHz, endHz, at, volume, duration) {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(startHz, at);
+      oscillator.frequency.exponentialRampToValueAtTime(endHz, at + duration);
+      soundEnvelope(gain.gain, at, volume, duration);
+      oscillator.connect(gain);
+      gain.connect(masterGain);
+      oscillator.start(at);
+      oscillator.stop(at + duration);
+    }
+
+    function playSand(at, volume) {
+      const duration = 0.1;
+      if (!sandNoise) {
+        sandNoise = audioContext.createBuffer(1, Math.ceil(audioContext.sampleRate * duration), audioContext.sampleRate);
+        const samples = sandNoise.getChannelData(0);
+        for (let i = 0; i < samples.length; i++) samples[i] = 2 * Math.random() - 1;
+      }
+      const source = audioContext.createBufferSource();
+      const lowPass = audioContext.createBiquadFilter();
+      const gain = audioContext.createGain();
+      source.buffer = sandNoise;
+      lowPass.type = "lowpass";
+      lowPass.frequency.value = 490;
+      soundEnvelope(gain.gain, at, volume * 0.8, duration);
+      source.connect(lowPass);
+      lowPass.connect(gain);
+      gain.connect(masterGain);
+      source.start(at);
+      playTone("sine", 116, 57, at, volume, 0.11);
+    }
+
+    function playSound(kind, speed = 0) {
+      if (muted || !audioContext || audioContext.state === "closed") return;
+      const at = audioContext.currentTime;
+      if (kind === "jump") {
+        // A soft, short contact cue: no rising arcade sweep or booming tail.
+        playTone("sine", 460, 425, at, .022, .048);
+        return;
+      }
+      if (kind === "win") {
+        for (const [index, hz] of [523.25, 659.25, 783.99, 1046.5].entries()) {
+          playTone("sine", hz, hz * 1.002, at + index * 0.14, 0.08, 0.55);
+        }
+        return;
+      }
+      if (audioContext.state !== "running" || speed < 0.85 || at - lastImpactAt[kind] < 0.055) return;
+      lastImpactAt[kind] = at;
+      const volume = 0.033 + 0.09 * clamp(speed / 24, 0, 1);
+      if (kind === "hard") {
+        playTone("sine", 848, 710, at, volume, 0.12);
+        playTone("sine", 1470, 1350, at, volume * 0.42, 0.073);
+      } else if (kind === "wood") {
+        playTone("sine", 310, 190, at, volume, .065);
+        playTone("triangle", 610, 390, at, volume * .18, .028);
+      } else {
+        playSand(at, volume);
+      }
+    }
+
+    function jump() {
+      enableAudio();
+      if (!ball.support || won || generating || !graphicsReady) return;
+      updateAim();
+      cancelAimGesture();
+      makeJump(ball, angle, physics.speed, time);
+      playSound("jump");
+      syncControls();
+      saveProgress(true);
+    }
+
+    function tick() {
+      if (won || generating) return;
+      time += STEP;
+      if (ball.support) {
+        ball.x = clamp(ball.x + boxX(ball.support, time) - boxX(ball.support, time - STEP), -WALL + RADIUS, WALL - RADIUS);
+        ball.y = boxY(ball.support, time) + RADIUS;
+        return;
+      }
+
+      const result = advance(ball, time, physics.gravity, playSound);
+      if (result === "land" || result === "win") {
+        if (result === "win") {
+          won = true;
+          setBanner("Summit reached!");
+          playSound("win");
+        }
+        syncControls();
+        saveProgress();
+      }
+    }
+
+    function point(x, y, z = 0) {
+      return world.project(x, y, z);
+    }
+
+    function resize() {
+      cancelAimGesture();
+      viewWidth = canvas.clientWidth;
+      viewHeight = canvas.clientHeight;
+      if (viewWidth === 0 || viewHeight === 0) return;
+      const horizontalPadding = clamp(viewWidth * 0.025, 6, 18);
+      scale = Math.min(Math.max(1, viewWidth - horizontalPadding) / (2 * WALL), viewHeight / 8.25);
+      groundLine = viewHeight * LEVEL.scene.groundFraction;
+      world.resize(viewWidth, viewHeight, scale, groundLine);
+      world.follow(cameraY);
+    }
+
+    function updateAltitude() {
+      const altitude = Math.round((ball.y - RADIUS) * 10) / 10 || 0;
+      const label = units.format(altitude);
+      if (height.textContent === label) return;
+      const position = clamp(altitude, 0, finish.y);
+      height.textContent = label;
+      altitudeTrack.style.setProperty("--position", `${100 * position / finish.y}%`);
+      altitudeTrack.setAttribute("aria-valuenow", position);
+      altitudeTrack.setAttribute("aria-valuetext", label);
+    }
+
+    function frame(now) {
+      if (document.hidden || !graphicsReady) {
+        lastFrame = undefined;
+        requestAnimationFrame(frame);
+        return;
+      }
+      const dt = lastFrame === undefined ? 0 : clamp((now - lastFrame) / 1000, 0, 0.05);
+      lastFrame = now;
+      accumulator += dt;
+      while (accumulator >= STEP) {
+        tick();
+        accumulator -= STEP;
+      }
+      if (scale) {
+        const altitude = ball.y - RADIUS;
+        const target = Math.max(0, altitude - 0.2);
+        cameraY += (target - cameraY) * (1 - Math.exp(-8 * dt));
+        cameraY = clamp(cameraY,
+          Math.max(0, altitude - 0.72 * groundLine / scale),
+          Math.max(0, altitude + 0.68 * (viewHeight - groundLine) / scale));
+        world.follow(cameraY);
+        updateAim();
+        world.render({ ball, time, angle, won, dt });
+        if (!sceneReady && assetsReady) {
+          sceneReady = true;
+          platform.loadingStop();
+          syncControls();
+        }
+      }
+      updateAltitude();
+      if (now - lastSaveAt >= 250) {
+        saveProgress();
+        lastSaveAt = now;
+      }
+      requestAnimationFrame(frame);
+    }
+
+    resetRun();
+    if (!NO_PROGRESS) restoreProgress();
+    syncControls();
+    updateSoundControl();
+    get("soundToggle").addEventListener("click", toggleSound);
+
+    function restartRun() {
+      if (generating) return;
+      resetRun();
+      world.resetEffects();
+      saveProgress(true);
+    }
+    get("playAgain").addEventListener("click", () => {
+      if (IS_SECTION_TEST || !loadedLevel.isRandom) restartRun();
+      else randomizeLevel();
+      canvas.focus({ preventScroll: true });
+    });
+    get("randomize").addEventListener("click", randomizeLevel);
+    get("defaultRoute").addEventListener("click", () => {
+      if (generating) return;
+      if (IS_PHONE_PREVIEW) {
+        try { sessionStorage.removeItem(PHONE_PREVIEW_KEY); } catch { /* The demo can still reload. */ }
+        location.assign(location.pathname + "?phone=1");
+        return;
+      }
+      try {
+        localStorage.setItem(MODE_KEY, "default");
+        localStorage.removeItem(SAVE_KEY);
+      } catch { setBanner("Allow local saving to switch layouts."); return; }
+      const query = new URLSearchParams({ new: crypto.randomUUID() });
+      if (RUN_PARAMS.has("controls")) query.set("controls", RUN_PARAMS.get("controls"));
+      location.assign(location.pathname + "?" + query);
+    });
+
+    function cancelAimGesture() {
+      if (!aimGesture) return;
+      const gesture = aimGesture;
+      aimGesture = null;
+      aimPointer = null;
+      gesture.marker?.remove();
+      canvas.dataset.aiming = "false";
+      jumpHint.dataset.aiming = "false";
+      get("touchAimLabel").textContent = "Hold to aim";
+      try {
+        if (canvas.hasPointerCapture(gesture.id)) canvas.releasePointerCapture(gesture.id);
+      } catch { /* The browser may already have released a cancelled pointer. */ }
+    }
+    function aimFromGesture(event) {
+      aimPointer = { x: event.clientX, y: event.clientY };
+      updateAim();
+      if (aimGesture?.marker) {
+        const bounds = canvas.getBoundingClientRect();
+        aimGesture.marker.style.left = `${event.clientX - bounds.left}px`;
+        aimGesture.marker.style.top = `${event.clientY - bounds.top}px`;
+      }
+    }
+    canvas.addEventListener("pointermove", (event) => {
+      if (aimGesture) {
+        if (event.pointerId !== aimGesture.id) return;
+        if (ball.support !== aimGesture.support || won || generating
+            || (event.pointerType === "mouse" && (event.buttons & 1) === 0)) {
+          cancelAimGesture(); return;
+        }
+        event.preventDefault();
+        aimFromGesture(event);
+        return;
+      }
+      if (inputMode.mobile || event.pointerType === "touch" || event.isPrimary === false) return;
+      aimPointer = { x: event.clientX, y: event.clientY };
+      updateAim();
+    });
+    canvas.addEventListener("pointerleave", () => { if (!aimGesture) aimPointer = null; });
+    function jumpTowardPointer(event) {
+      aimPointer = { x: event.clientX, y: event.clientY };
+      jump();
+    }
+    canvas.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || event.isPrimary === false || aimGesture) return;
+      if (event.pointerType !== "touch" && !inputMode.mobile) { jumpTowardPointer(event); return; }
+      // A hold must start on a support; a touch made in midair never buffers a jump.
+      if (!ball.support || won || generating || !graphicsReady) return;
+      event.preventDefault();
+      enableAudio();
+      canvas.focus({ preventScroll: true });
+      aimGesture = { id: event.pointerId, support: ball.support, marker: null };
+      if (IS_PHONE_PREVIEW) {
+        const marker = document.createElement("span");
+        marker.className = "phone-aim-point";
+        marker.setAttribute("aria-hidden", "true");
+        canvas.parentElement.append(marker);
+        aimGesture.marker = marker;
+      }
+      try { canvas.setPointerCapture(event.pointerId); } catch { /* Pointerup can still finish a hold on the canvas. */ }
+      canvas.dataset.aiming = "true";
+      jumpHint.dataset.aiming = "true";
+      get("touchAimLabel").textContent = "Drag to aim";
+      aimFromGesture(event);
+    });
+    canvas.addEventListener("pointerup", (event) => {
+      if (event.pointerId !== aimGesture?.id) return;
+      event.preventDefault();
+      const support = aimGesture.support;
+      aimFromGesture(event);
+      cancelAimGesture();
+      if (ball.support === support) jump();
+    });
+    canvas.addEventListener("pointercancel", (event) => {
+      if (event.pointerId === aimGesture?.id) cancelAimGesture();
+    });
+    canvas.addEventListener("lostpointercapture", (event) => {
+      if (event.pointerId === aimGesture?.id) cancelAimGesture();
+    });
+    canvas.addEventListener("contextmenu", (event) => {
+      if (inputMode.mobile || aimGesture) event.preventDefault();
+    });
+    window.addEventListener("blur", cancelAimGesture);
+    get("restart").addEventListener("click", (event) => {
+      restartRun();
+      canvas.focus({ preventScroll: true });
+    });
+    window.addEventListener("keydown", (event) => {
+      const hasSpaceAction = event.target.closest?.("button");
+      if (event.code === "Space" && !hasSpaceAction) {
+        event.preventDefault();
+        if (!event.repeat) jump();
+      }
+      if (event.code === "KeyR" && !event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey) restartRun();
+    });
+    function saveBeforeLeaving() {
+      cancelAimGesture();
+      saveProgress();
+      lastFrame = undefined;
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) saveBeforeLeaving();
+    });
+    window.addEventListener("pagehide", saveBeforeLeaving);
+    canvas.addEventListener("webglcontextlost", (event) => {
+      event.preventDefault();
+      cancelAimGesture();
+      graphicsReady = false;
+      platform.setPlaying(false);
+      lastFrame = undefined;
+      setBanner("3D is temporarily unavailable. Waiting to reconnect…");
+    });
+    canvas.addEventListener("webglcontextrestored", () => {
+      graphicsReady = true;
+      setBanner(won ? "Summit reached!" : "");
+      syncControls();
+    });
+    window.addEventListener("storage", (event) => {
+      if (!IS_PREVIEW && ["jump-up-editor-applied", RANDOM_KEY, MODE_KEY].includes(event.key)) {
+        location.reload();
+      }
+    });
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

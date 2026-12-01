@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1e38">
+  <title>Rebel Samurai — Select Stage</title>
+  <script>
+    let showStudio = true;
+    try {
+      const fromGame = document.referrer && new URL(document.referrer);
+      showStudio = !(fromGame && fromGame.origin === location.origin && fromGame.pathname.endsWith('/bridge.html'))
+        && !sessionStorage.getItem('rebel-samurai.arcade-intro');
+    } catch {}
+    if (showStudio && !window.rebelPlatform) document.documentElement.dataset.studioIntro = 'true';
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./assets/menu/rebel-samurai.svg">
+  <link rel="preload" href="./assets/menu/castle-gate.png" as="image" fetchpriority="high">
+  <link rel="preload" href="./assets/menu/stages.png" as="image">
+  <link rel="stylesheet" href="./menu.css">
+  <link rel="stylesheet" href="./menu-loader.css">
+</head>
+<body>
+  <button id="studio-intro" type="button" aria-label="Skip Rashid Derev intro" title="Skip intro">
+    <img alt="" width="660" height="660" aria-hidden="true">
+  </button>
+  <svg class="art-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="paper" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#fff3e0"/><stop offset=".48" stop-color="#f6e5cd"/><stop offset="1" stop-color="#fff1d9"/>
+      </linearGradient>
+      <path id="plaque-edge" d="M37 4H323Q332 4 335 13C348 15 356 25 356 38S348 61 335 63Q331 72 323 72H37Q28 72 25 63C12 61 4 51 4 38S12 15 25 13Q29 4 37 4Z"/>
+      <symbol id="lozenge" viewBox="0 0 24 24">
+        <path d="m12 1 4.4 4.5-4.4 4.4-4.4-4.4zM5.5 7.6l4.4 4.4-4.4 4.4L1 12zm13 0L23 12l-4.5 4.4-4.4-4.4zM12 14.1l4.4 4.4L12 23l-4.4-4.5z" fill="currentColor"/>
+      </symbol>
+      <symbol id="plaque" viewBox="0 0 360 76" preserveAspectRatio="none">
+        <use href="#plaque-edge" fill="none" stroke="#0d233e" stroke-width="8"/>
+        <use href="#plaque-edge" fill="none" stroke="#f8edd7" stroke-width="5"/>
+        <use href="#plaque-edge" fill="url(#paper)" stroke="#132941" stroke-width="2"/>
+      </symbol>
+      <symbol id="sakura-mark" viewBox="0 0 40 40">
+        <path id="flower-petal" fill="currentColor" d="M20 20c-5.2-3.6-9.4-9.6-5.7-15L18 3l2 3 2.4-3.4 3.2 2.2C29 10.1 24 17.9 20 20Z"/>
+        <use href="#flower-petal" transform="rotate(72 20 20)"/><use href="#flower-petal" transform="rotate(144 20 20)"/>
+        <use href="#flower-petal" transform="rotate(216 20 20)"/><use href="#flower-petal" transform="rotate(288 20 20)"/>
+        <circle cx="20" cy="20" r="2.5" fill="#932039"/>
+      </symbol>
+      <symbol id="lock" viewBox="0 0 40 48">
+        <path d="M10 22v-7C10 1 30 1 30 15v7" stroke="#151c2d" stroke-width="10" fill="none"/>
+        <path d="M10 22v-7C10 1 30 1 30 15v7" stroke="#f8ead1" stroke-width="5.4" fill="none"/>
+        <rect x="3" y="19" width="34" height="26" rx="4" fill="#faedd5" stroke="#132037" stroke-width="2"/>
+        <path d="M17.8 33.4a4 4 0 1 1 4.4 0l1 5.1h-6.4Z" fill="#10243c"/>
+      </symbol>
+      <symbol id="cleared" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.3" fill="#d51b31" stroke="#fff4dd" stroke-width="2"/><path d="m8.5 16 5 5L24 10.5" stroke="#fff4dd" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="campaign" id="campaign" inert>
+    <div class="gate-art" aria-hidden="true">
+      <img id="gate-image" class="gate-painting" src="./assets/menu/castle-gate.png" alt="" fetchpriority="high" width="1672" height="941">
+      <canvas id="gate-atmosphere"></canvas>
+    </div>
+    <h1 class="game-identity"><img src="./assets/menu/rebel-samurai.svg" alt="Rebel Samurai" width="164" height="252"></h1>
+    <div class="campaign-panel">
+      <section class="stage-brief" aria-labelledby="stage-name">
+        <div class="stage-copy" aria-live="polite" aria-atomic="true">
+          <div class="chapter-tag ornament">
+            <svg class="frame" aria-hidden="true" preserveAspectRatio="none"><use href="#plaque"/></svg>
+            <svg class="diamond" aria-hidden="true"><use href="#lozenge"/></svg>
+            <span id="stage-number">Stage 1</span>
+            <svg class="diamond" aria-hidden="true"><use href="#lozenge"/></svg>
+          </div>
+          <div class="chapter-story">
+            <h2 id="stage-name">Road</h2>
+            <p id="stage-description">The beginning of a long journey.<br>One of the Shogun’s warriors blocks the path.</p>
+          </div>
+          <p class="stage-length" id="stage-length">1 duel · 1 opponent</p>
+        </div>
+        <a id="start-stage" class="start-stage ornament" href="./bridge.html?stage=road" aria-label="Start Road">
+          <svg class="frame" aria-hidden="true" viewBox="0 0 360 76" preserveAspectRatio="none">
+            <use class="start-edge" href="#plaque-edge" fill="none" stroke="#0d233e" stroke-width="8"/>
+            <use class="start-trim" href="#plaque-edge" fill="none" stroke="#f8edd7" stroke-width="5"/>
+            <use class="start-face" href="#plaque-edge" fill="#f8e9d2" stroke="#132941" stroke-width="2"/>
+          </svg>
+          <svg class="diamond" aria-hidden="true"><use href="#lozenge"/></svg>
+          <span>Start</span>
+          <svg class="diamond" aria-hidden="true"><use href="#lozenge"/></svg>
+        </a>
+      </section>
+      <section class="stage-shelf" aria-labelledby="stage-select-label">
+        <h2 class="shelf-heading" id="stage-select-label"><svg aria-hidden="true"><use href="#sakura-mark"/></svg>Select Stage</h2>
+        <div class="stage-list" id="stage-list"></div>
+      </section>
+    </div>
+  </main>
+  <div id="loading" class="rs-loader" role="status" aria-live="polite">
+    <img class="rs-loader__crest" src="./assets/menu/rebel-samurai.svg" alt="Rebel Samurai" width="164" height="252">
+    <span class="rs-loader__track" aria-hidden="true"></span><span class="rs-loader__label">Loading…</span>
+  </div>
+  <template id="stage-card-template">
+    <button class="stage-card" type="button">
+      <span class="card-bezel">
+        <span class="card-scene">
+          <svg class="card-lock" aria-hidden="true"><use href="#lock"/></svg>
+          <svg class="card-cleared" aria-hidden="true"><use href="#cleared"/></svg>
+        </span>
+        <span class="card-name"></span>
+      </span>
+      <span class="selection-jewel" aria-hidden="true"><svg><use href="#lozenge"/></svg></span>
+    </button>
+  </template>
+  <noscript><style>#loading.rs-loader{display:none}</style><p class="no-script">Enable JavaScript to play Rebel Samurai.</p></noscript>
+  <script type="module" src="./src/menu.js"></script>
+</body>
+</html>

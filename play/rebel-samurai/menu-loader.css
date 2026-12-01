@@ -1,0 +1,85 @@
+#loading.rs-loader {
+  --ink: #0b1e38;
+  --paper: #f8ead0;
+  --vermillion: #e6203e;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 22px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0;
+  color: var(--paper);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 43%, #3a3047 0%, #1b2a43 29%, transparent 65%),
+    linear-gradient(155deg, #182d46, var(--ink) 68%, #09162a);
+  transition: opacity .36s ease-out;
+}
+
+#loading.rs-loader[hidden] { display: none; }
+
+.rs-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .48;
+  --wave: radial-gradient(ellipse 43px 39px at 50% 100%,
+    transparent 35%, #c3b69b35 36% 38%, transparent 40% 57%,
+    #c3b69b35 58% 60%, transparent 62% 79%, #c3b69b35 80% 82%, transparent 84%);
+  background: var(--wave) 0 0 / 80px 34px, var(--wave) 40px 17px / 80px 34px;
+  mask-image: linear-gradient(to bottom, #000, transparent 23%, transparent 69%, #000);
+}
+
+.rs-loader__crest {
+  display: block;
+  height: clamp(140px, 30vmin, 250px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px #03091290);
+}
+
+.rs-loader__track {
+  position: relative;
+  display: block;
+  height: 2px;
+  width: clamp(118px, 22vmin, 188px);
+  margin-top: clamp(18px, 4vmin, 36px);
+  overflow: hidden;
+  background: #f3dfae36;
+}
+
+.rs-loader__track::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 52%;
+  background: linear-gradient(to right, transparent, var(--vermillion) 44%, #ffd9a7);
+  animation: rs-loader-glint 1.55s cubic-bezier(.43,.04,.27,.96) infinite;
+}
+
+.rs-loader__label {
+  margin-top: 14px;
+  color: var(--paper);
+  font: 650 11px/1.5 "Segoe UI", Arial, sans-serif;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+
+@keyframes rs-loader-glint {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(193%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loading.rs-loader { transition: none; }
+  .rs-loader__track::after { animation: none; margin-inline: auto; }
+}

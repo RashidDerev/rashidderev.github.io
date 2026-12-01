@@ -1,0 +1,17 @@
+Cross & Stack - third-party notices
+
+Three.js r180 / 0.180.0
+Copyright 2010-2025 Three.js Authors.
+MIT license: vendor/THREE-LICENSE.txt
+
+Meta Piano / Meta Open Sound
+Publisher: Meta Platforms, Inc. / Creative Audio team
+CC0 1.0 Universal: assets/audio/meta-piano/LICENSE
+Source: https://github.com/facebookincubator/Meta-open-sound/tree/main/systems/instruments/meta-piano
+28 local mono PCM16 WAV recordings, converted from original Ogg Opus samples
+with a common +2.817566901092203 dB gain. Conversion and hashes: PLAYBACK.json.
+No author credit is required by CC0. All playback files are local.
+The game applies transposition, envelopes, filtering, panning and room reverb.
+
+System fonts are used. No third-party font file is loaded or bundled.
+Unused Salamander recordings and draft artwork are not in this release.
