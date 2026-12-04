@@ -1,0 +1,11 @@
+Toybox Topple · Third-party notices
+
+Impact recordings: Kenney Impact Sounds · CC0 1.0
+https://kenney.nl/assets/impact-sounds
+
+The orchestral victory arrangement uses Versilian Chamber Orchestra 2 Community Edition recordings · CC0 1.0
+https://versilian-studios.com/vsco-community/
+
+Nunito: SIL Open Font License 1.1 · See NUNITO-LICENSE.txt
+Three.js: MIT · See vendor/THREE-LICENSE.txt
+Rapier: Apache 2.0 · See vendor/RAPIER-LICENSE.txt

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toybox Topple — Gameplay</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; background: #201629; color: #fff1d1; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 1060px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 36px) 42px; }
+    header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 0 0 16px; }
+    h1 { margin: 0; color: #ffd788; font-size: clamp(26px, 5vw, 42px); letter-spacing: -.04em; }
+    h2 { margin: 21px 0 8px; font-size: 20px; }
+    a { color: #ffe2a5; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #ffd882; outline-offset: 4px; }
+    .play { display: inline-block; text-decoration: none; color: #211833; background: #ffcf77; border-radius: 8px; padding: 7px 12px; font-weight: 700; }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #100c16; border-radius: 12px; border: 1px solid #9e6d4e; }
+    .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px,100%),1fr)); gap: 12px; }
+    figure { margin: 0; }
+    img { display: block; width: 100%; height: auto; border: 1px solid #9e6d4e; border-radius: 9px; }
+    figcaption { margin-top: 5px; }
+    p { margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <header><h1>Toybox Topple</h1><a class="play" href="../">Play game</a></header>
+  <main>
+    <video controls playsinline preload="metadata" poster="../../../assets/portfolio/toybox-topple.webp" aria-label="Toybox Topple gameplay">
+      <source src="toybox-topple-gameplay.mp4" type="video/mp4">
+    </video>
+    <p><a href="toybox-topple-gameplay.mp4">Open MP4</a></p>
+    <h2>Gameplay screenshots</h2>
+    <div class="screens">
+      <figure><a href="screenshots/01-first-watch.jpg"><img src="screenshots/01-first-watch.jpg" width="1920" height="1080" alt="A toy cannon aimed at the First Watch tower"></a><figcaption>First Watch</figcaption></figure>
+      <figure><a href="screenshots/02-windmill-hill.jpg"><img src="screenshots/02-windmill-hill.jpg" width="1920" height="1080" alt="A toy windmill built from blocks"></a><figcaption>Windmill Hill</figcaption></figure>
+      <figure><a href="screenshots/03-citadel-impact.jpg"><img src="screenshots/03-citadel-impact.jpg" width="1920" height="1080" alt="One of the towers of the Royal Citadel falls after a shot"></a><figcaption>Royal Citadel</figcaption></figure>
+    </div>
+  </main>
+</body>
+</html>

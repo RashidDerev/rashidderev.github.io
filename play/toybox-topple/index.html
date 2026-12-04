@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#302a50">
+  <title>Toybox Topple</title>
+  <link rel="stylesheet" href="style.css?v=37">
+</head>
+<body>
+  <div class="loading-screen" id="loading-screen">
+    <section class="loading-chest" aria-label="Toybox Topple">
+      <img class="loading-chest-art" src="assets/loading-chest-room.webp" width="1670" height="941" alt="" fetchpriority="high">
+      <div class="loading-meter" id="loading-meter">
+        <label class="loading-caption" for="loading-progress">Loading</label>
+        <progress id="loading-progress" value="0" max="100"></progress>
+        <span class="loading-percent" id="loading-percent" aria-hidden="true">0%</span>
+      </div>
+    </section>
+    <div class="loading-feedback">
+      <p class="loading-error" id="loading-error" role="alert" hidden></p>
+      <a class="loading-link" id="loading-action" href="./" hidden>Play game</a>
+      <noscript><p class="loading-error">Enable JavaScript to play.</p></noscript>
+    </div>
+  </div>
+
+  <main class="game" id="game" aria-label="Toybox Topple, level one" inert>
+    <div class="room" aria-hidden="true"></div>
+    <div class="stage" id="stage" tabindex="0" role="region" aria-label="Playfield. Move the mouse or use arrow keys to aim. Left-click or press Space to fire."></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i class="logo-carriage"></i><i class="logo-barrel"></i><i class="logo-wheel"></i><i class="logo-flash"></i></span>
+        <div><h1>TOYBOX <em>TOPPLE</em></h1><p id="level-title">First Watch</p></div>
+      </div>
+      <div class="ammo">
+        <svg class="ammo-finish" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="ammo-enamel" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feColorMatrix in="SourceGraphic" result="blue-paint" type="matrix" values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                -4 0 4 0 -.5"/>
+              <feColorMatrix in="SourceGraphic" type="saturate" values=".58"/>
+              <feComponentTransfer result="enameled">
+                <feFuncR type="linear" intercept=".102"/>
+                <feFuncG type="linear" intercept=".149"/>
+                <feFuncB type="linear" intercept=".214"/>
+              </feComponentTransfer>
+              <feComposite in="enameled" in2="blue-paint" operator="in" result="tinted-paint"/>
+              <feComposite in="SourceGraphic" in2="blue-paint" operator="out" result="wood-and-trim"/>
+              <feComposite in="tinted-paint" in2="wood-and-trim" operator="arithmetic" k2="1" k3="1"/>
+            </filter>
+          </defs>
+        </svg>
+        <img class="ammo-rack" src="assets/ammo-blue-rack.png" width="1100" height="151" alt="">
+        <div class="ammo-balls" aria-label="Shots left: 5" role="img"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ammo-heading">
+          <output class="ammo-count" aria-live="polite">Shots: <b id="shots-left">5</b></output>
+          <b id="level-number">Level 1 / 15</b>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="tab-button" id="open-levels" type="button" aria-label="Choose a level"><span aria-hidden="true">▦</span><b>Levels</b></button>
+        <button class="icon-button" id="sound" type="button" title="Mute sound" aria-label="Sound" aria-pressed="true"><span aria-hidden="true">♪</span></button>
+        <button class="icon-button" id="restart" type="button" title="Restart (R)" aria-label="Restart level"><span aria-hidden="true">↻</span></button>
+      </div>
+    </header>
+
+    <section class="objective paper" aria-labelledby="objective-title">
+      <span class="eyebrow">YOUR MISSION</span>
+      <h2 id="objective-title">Topple the guard!</h2>
+      <p>Topple every figure in five shots.</p>
+      <div class="mission-footer"><output id="figure-count" aria-live="polite">0 / 1 toppled</output><button class="rules-tab" id="open-rules" type="button">Rules</button></div>
+    </section>
+
+    <aside class="quick-controls paper" aria-label="Controls">
+      <div class="control-cue mouse-controls">
+        <span class="input-picture aim-picture" aria-hidden="true">
+          <svg viewBox="0 0 64 40" focusable="false">
+            <path class="aim-arrows" d="M17 20H5m0 0 5-5m-5 5 5 5m37-5h12m0 0-5-5m5 5-5 5"/>
+            <g class="aim-mouse">
+              <rect x="23" y="6" width="18" height="28" rx="8" fill="#fff2d4" stroke="#55364f" stroke-width="2"/>
+              <path d="M24 19h16m-8 0V7" fill="none" stroke="#55364f" stroke-width="1.6"/>
+              <rect x="30.2" y="10" width="3.6" height="6" rx="1.8" fill="#a36d53"/>
+            </g>
+          </svg>
+        </span>
+        <p><b>Aim</b><span>Move mouse or use arrow keys</span></p>
+      </div>
+      <div class="control-cue mouse-controls">
+        <span class="input-picture" aria-hidden="true"><i class="mouse-icon click-icon"></i></span>
+        <p><b>Fire</b><span>Left click or Space</span></p>
+      </div>
+      <div class="control-cue touch-controls">
+        <span class="input-picture" aria-hidden="true"><i class="tap-icon"></i></span>
+        <p><b>Aim and fire</b><span>Tap where you want to shoot</span></p>
+      </div>
+    </aside>
+
+    <div id="status" class="status" role="status"></div>
+    <small class="creator-credit">Created by Rashid Derev</small>
+
+    <dialog class="result paper" id="result" aria-labelledby="result-title" aria-describedby="result-detail">
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <canvas class="finale-petals" id="finale-petals" aria-hidden="true" hidden></canvas>
+      <div class="result-panel">
+        <header class="result-heading">
+          <h2 id="result-title" tabindex="-1"></h2>
+          <svg class="retry-title-art" viewBox="0 0 1448 156" aria-hidden="true" focusable="false">
+            <defs><path id="retry-title-curve" d="M400 123 Q724 51 1048 123"/></defs>
+            <text text-anchor="middle"><textPath id="retry-title-text" href="#retry-title-curve" startOffset="50%"></textPath></text>
+          </svg>
+        </header>
+        <figure class="result-art" id="result-art" hidden><img id="victory-image" src="assets/level-victory.webp" loading="lazy" alt="Colorful toppled toy blocks and a little crown"></figure>
+        <div class="result-copy">
+          <div class="result-tag" id="result-tag">LEVEL COMPLETE</div>
+          <span class="retry-state">Out of shots</span>
+          <p id="result-detail"></p>
+          <p class="retry-tip" id="retry-tip" hidden></p>
+          <div class="result-stars" id="result-stars" role="img" hidden></div>
+          <div class="result-actions">
+            <button class="fire" type="button" id="result-primary">Next Level</button>
+            <button class="small-button" type="button" id="result-replay">Replay</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="pop-menu level-menu paper" id="level-menu" aria-labelledby="level-menu-title">
+      <header class="menu-banner"><h2 id="level-menu-title">Toybox Trail</h2><button class="icon-button menu-close" id="close-levels" type="button" aria-label="Close levels">×</button></header>
+      <p class="menu-progress" id="menu-progress">0 of 15 levels cleared</p>
+      <div class="level-grid" id="level-grid"></div>
+    </dialog>
+
+    <dialog class="pop-menu rules-menu paper" id="rules-menu" aria-labelledby="rules-title">
+      <header class="menu-banner"><h2 id="rules-title">How to play</h2><button class="icon-button menu-close" id="close-rules" type="button" aria-label="Close rules">×</button></header>
+      <ol class="rule-list">
+        <li><b>Topple every figure.</b> A figure counts when it lies down, even on another block. In the finale, topple the king and all his guards.</li>
+        <li><b>You get five shots.</b> Aim with the mouse or arrow keys. Left-click or press Space to fire. On a touchscreen, tap where you want to shoot.</li>
+        <li><b>Look for wooden supports.</b> Wood knocks loose, and stone can bounce a shot away.</li>
+      </ol>
+      <button class="fire" type="button" id="rules-done">Let's play!</button>
+    </dialog>
+  </main>
+  <script type="module" src="src/boot.js?v=37"></script>
+</body>
+</html>
